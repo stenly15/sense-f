@@ -1,0 +1,217 @@
+{
+ "dataset": "ecoli",
+ "fold": 3,
+ "seed": 2,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "random",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "random",
+ "classes": [
+  "cp",
+  "im",
+  "imS",
+  "imL",
+  "imU",
+  "om",
+  "omL",
+  "pp"
+ ],
+ "default_class": "cp",
+ "n_train": 269,
+ "n_test": 67,
+ "test": {
+  "accuracy": 0.43283582089552236,
+  "balanced_accuracy": 0.14285714285714285,
+  "macro_f1": 0.08630952380952381
+ },
+ "train": {
+  "accuracy": 0.42379182156133827,
+  "balanced_accuracy": 0.125,
+  "macro_f1": 0.07441253263707572
+ },
+ "val_ba_final_loop": 0.16666666666666666,
+ "else_rate_test": 1.0,
+ "n_rules": 0,
+ "n_conditions": 0,
+ "avg_conditions": 0.0,
+ "semantic": {
+  "direction_agreement": null,
+  "n_conditions_checked": 0,
+  "conditions": []
+ },
+ "rules": [],
+ "rules_text": [
+  "ELSE cp"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 3,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 4,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.14285714285714285,
+   "n_rules": 0
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1-Alm2 is LOW AND Lip is HIGH THEN pp",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1 is MEDIUM THEN pp",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Aac is LOW AND Mcg is HIGH THEN imU",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.16666666666666666,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Lip is MEDIUM AND Alm1 is HIGH THEN im",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Lip is MEDIUM AND Gvh is MEDIUM THEN im",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm2 is MEDIUM AND Mcg is HIGH THEN imU",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.16666666666666666,
+   "n_rules": 0
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Lip is MEDIUM AND Gvh is LOW THEN pp",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm2 is LOW AND Chg is MEDIUM THEN pp",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1-Alm2 is MEDIUM AND Alm2 is MEDIUM THEN pp",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.16666666666666666,
+   "n_rules": 0
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm2 is MEDIUM AND Chg is HIGH THEN im",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Aac is MEDIUM THEN pp",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg is LOW THEN im",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.16666666666666666,
+   "n_rules": 0
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 30,
+ "runtime_s": 1.758366346359253,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_random",
+ "llm_usage": null,
+ "llm_model": null,
+ "llm_settings": null,
+ "brief_unmatched": []
+}

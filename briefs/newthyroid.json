@@ -1,0 +1,16 @@
+{
+  "name": "newthyroid",
+  "task": "Classify thyroid function as normal, hyperthyroid or hypothyroid from five laboratory tests.",
+  "features": {
+    "T3resin": "T3-resin uptake test (%)",
+    "Thyroxin": "total serum thyroxin",
+    "Triiodothyronine": "total serum triiodothyronine",
+    "Thyroidstimulating": "basal thyroid-stimulating hormone (TSH)",
+    "TSH_value": "maximal change in TSH after injection of thyrotropin-releasing hormone"
+  },
+  "classes": {
+    "1": "normal",
+    "2": "hyperthyroid",
+    "3": "hypothyroid"
+  }
+}

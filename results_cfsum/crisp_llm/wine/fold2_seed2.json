@@ -1,0 +1,243 @@
+{
+ "dataset": "wine",
+ "fold": 2,
+ "seed": 2,
+ "config": {
+  "mode": "crisp",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "1",
+  "2",
+  "3"
+ ],
+ "default_class": "2",
+ "n_train": 142,
+ "n_test": 36,
+ "test": {
+  "accuracy": 0.9722222222222222,
+  "balanced_accuracy": 0.9722222222222222,
+  "macro_f1": 0.9740129935032483
+ },
+ "train": {
+  "accuracy": 0.9647887323943662,
+  "balanced_accuracy": 0.9665920119447554,
+  "macro_f1": 0.9659524918490918
+ },
+ "val_ba_final_loop": 1.0,
+ "else_rate_test": 0.1388888888888889,
+ "n_rules": 3,
+ "n_conditions": 3,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 3,
+  "conditions": [
+   {
+    "feature": "Proline",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.246,
+    "membership_others": 0.0
+   },
+   {
+    "feature": "ColorIntensity/flavanoids",
+    "word": "HIGH",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.361,
+    "membership_others": 0.0
+   },
+   {
+    "feature": "Alcohol",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.507,
+    "membership_others": 0.062
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Proline",
+     "op": ">",
+     "thr_scaled": 0.32620844149811135,
+     "thr_original": 743.4297336823747
+    }
+   ],
+   "class": "1",
+   "cf": 0.5121107266435986,
+   "meta": {
+    "why": "Class 1 wines have much higher proline (median about 1105 vs 488 for class 2), so high proline flags them.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "ColorIntensity/flavanoids",
+     "op": ">",
+     "thr_scaled": 0.23274889268443255,
+     "thr_original": 4.043235767598515
+    }
+   ],
+   "class": "3",
+   "cf": 0.9646017699115044,
+   "meta": {
+    "why": "Class 3 wines combine high colour intensity with very low flavanoids, which this composite captures with the best separation seen.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Alcohol",
+     "op": "<",
+     "thr_scaled": 0.33005977515788343,
+     "thr_original": 12.538804431039962
+    }
+   ],
+   "class": "2",
+   "cf": 0.660377358490566,
+   "meta": {
+    "why": "Class 2 wines that were wrongly sent to class 1 have low colour intensity and low alcohol, unlike class 1.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Proline > 743.4 THEN 1 (CF 0.51)",
+  "IF ColorIntensity/flavanoids > 4.04 THEN 3 (CF 0.96)",
+  "IF Alcohol < 12.5 THEN 2 (CF 0.66)",
+  "ELSE 2"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9761904761904763,
+   "fit_ba": 0.9475636766334441,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "val_ba": 1.0,
+   "fit_ba": 0.9553156146179402,
+   "n_rules": 3
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline > 900 THEN 1",
+     "why": "Class 1 wines have much higher proline (median about 1105 vs 488 for class 2), so high proline flags them.",
+     "outcome": "accepted (+0.310 val BA)",
+     "accepted_rule": "IF Proline > 900 THEN 1"
+    },
+    {
+     "rule": "IF ColorIntensity/flavanoids > 4 THEN 3",
+     "why": "Class 3 wines combine high colour intensity with very low flavanoids, which this composite captures with the best separation seen.",
+     "outcome": "accepted (+0.333 val BA)",
+     "accepted_rule": "IF ColorIntensity/flavanoids > 4 THEN 3"
+    },
+    {
+     "rule": "IF flavanoids < 1.4 THEN 3",
+     "why": "Most class 3 wines have low flavanoids (median 0.69 vs 2.04 for class 2), while class 2 rarely falls this low.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 0.9761904761904763,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF ColorIntensity < 3.8 AND Alcohol < 13 THEN 2",
+     "why": "Class 2 wines that were wrongly sent to class 1 have low colour intensity and low alcohol, unlike class 1.",
+     "outcome": "accepted (+0.024 val BA) [pruned]",
+     "accepted_rule": "IF Alcohol < 13 THEN 2"
+    },
+    {
+     "rule": "IF OD280/OD315 < 1.9 THEN 3",
+     "why": "Class 3 wines that were missed have very low OD280/OD315, which is rare in class 2.",
+     "outcome": "rejected: no validation gain (-0.024)"
+    },
+    {
+     "rule": "IF MalicAcid > 3 AND Alcohol > 13.1 THEN 1",
+     "why": "The class 1 wine that was predicted as 2 has high malic acid and high alcohol, which separates it from typical class 2 wines.",
+     "outcome": "rejected: no validation gain (-0.105)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 1.0,
+   "n_rules": 3
+  }
+ ],
+ "stop_reason": "validation balanced accuracy is 1.0, so no new rule can pass the gate",
+ "fits": 15,
+ "runtime_s": 8.70131778717041,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "crisp_llm",
+ "llm_usage": {
+  "calls": 2,
+  "cached": 0,
+  "prompt_tokens": 5620,
+  "completion_tokens": 1728,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

@@ -1,0 +1,363 @@
+{
+ "dataset": "newthyroid",
+ "fold": 3,
+ "seed": 0,
+ "config": {
+  "mode": "crisp",
+  "proposer": "random",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "random",
+ "classes": [
+  "3",
+  "2",
+  "1"
+ ],
+ "default_class": "1",
+ "n_train": 172,
+ "n_test": 43,
+ "test": {
+  "accuracy": 0.7674418604651163,
+  "balanced_accuracy": 0.815873015873016,
+  "macro_f1": 0.729121278140886
+ },
+ "train": {
+  "accuracy": 0.7906976744186046,
+  "balanced_accuracy": 0.826984126984127,
+  "macro_f1": 0.751010101010101
+ },
+ "val_ba_final_loop": 0.8634920634920635,
+ "else_rate_test": 0.5581395348837209,
+ "n_rules": 2,
+ "n_conditions": 2,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 2,
+  "conditions": [
+   {
+    "feature": "Thyroxin",
+    "word": "LOW",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.745,
+    "membership_others": 0.247
+   },
+   {
+    "feature": "T3resin",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.34,
+    "membership_others": 0.026
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Thyroxin",
+     "op": "<",
+     "thr_scaled": 0.25749767330402795,
+     "thr_original": 6.885942297939893
+    }
+   ],
+   "class": "3",
+   "cf": 0.7647058823529411,
+   "meta": {
+    "proposer": "random"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "T3resin",
+     "op": "<",
+     "thr_scaled": 0.464324259907091,
+     "thr_original": 101.68161653266019
+    }
+   ],
+   "class": "2",
+   "cf": 0.606425702811245,
+   "meta": {
+    "proposer": "random"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Thyroxin < 6.89 THEN 3 (CF 0.76)",
+  "IF T3resin < 101.7 THEN 2 (CF 0.61)",
+  "ELSE 1"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.5777777777777778,
+   "fit_ba": 0.6296296296296297,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.5777777777777778,
+   "fit_ba": 0.6296296296296297,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.8634920634920635,
+   "fit_ba": 0.8111111111111112,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.8634920634920635,
+   "fit_ba": 0.8111111111111112,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.8634920634920635,
+   "fit_ba": 0.8111111111111112,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.8634920634920635,
+   "fit_ba": 0.8111111111111112,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "val_ba": 0.8634920634920635,
+   "fit_ba": 0.8111111111111112,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroxin > 9.4 AND T3resin < 110 THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Triiodothyronine > 1.9 THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Thyroxin < 18.2 THEN 3",
+     "why": "",
+     "outcome": "accepted (+0.244 val BA)",
+     "accepted_rule": "IF Thyroxin < 18.2 THEN 3"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.5777777777777778,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF TSH_value > 2.3 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TSH_value < 0.2 THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Thyroxin-TSH_value > 6 AND Thyroxin-Triiodothyronine < 6.6 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.5777777777777778,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroxin-Triiodothyronine > 6.1 AND Triiodothyronine < 1.9 THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TSH_value > -0.1 THEN 2",
+     "why": "",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF T3resin < 112 THEN 2",
+     "why": "",
+     "outcome": "accepted (+0.286 val BA)",
+     "accepted_rule": "IF T3resin < 112 THEN 2"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.8634920634920635,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Triiodothyronine < 1.4 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF T3resin < 112 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TSH_value-Triiodothyronine < 2.1 AND Thyroxin > 8.1 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.8634920634920635,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroxin-Thyroidstimulating < 4.9 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Thyroxin-TSH_value < -8.1 AND Thyroxin-Thyroidstimulating < 15 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Thyroxin-Thyroidstimulating > 7.2 AND Triiodothyronine < 1.6 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.8634920634920635,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroxin-Thyroidstimulating < -10.2 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Thyroxin < 7.8 AND Triiodothyronine > 2 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Triiodothyronine-Thyroidstimulating > 0.8 THEN 2",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.078)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.8634920634920635,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF TSH_value-Triiodothyronine < 23.3 AND Triiodothyronine-Thyroidstimulating < 0.1 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Triiodothyronine-Thyroidstimulating > -22.1 AND TSH_value-Triiodothyronine < -3.5 THEN 2",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.019)"
+    },
+    {
+     "rule": "IF TSH_value-Triiodothyronine > 4.4 AND Thyroxin > 8.1 THEN 2",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.048)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.8634920634920635,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 41,
+ "runtime_s": 1.4091360569000244,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "crisp_random",
+ "llm_usage": null,
+ "llm_model": null,
+ "llm_settings": null,
+ "brief_unmatched": []
+}

@@ -1,0 +1,290 @@
+{
+ "dataset": "iris",
+ "fold": 1,
+ "seed": 1,
+ "config": {
+  "mode": "crisp",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "Iris-setosa",
+  "Iris-versicolor",
+  "Iris-virginica"
+ ],
+ "default_class": "Iris-setosa",
+ "n_train": 120,
+ "n_test": 30,
+ "test": {
+  "accuracy": 0.9666666666666667,
+  "balanced_accuracy": 0.9666666666666667,
+  "macro_f1": 0.9665831244778613
+ },
+ "train": {
+  "accuracy": 0.9083333333333333,
+  "balanced_accuracy": 0.9083333333333332,
+  "macro_f1": 0.9068104313465852
+ },
+ "val_ba_final_loop": 1.0,
+ "else_rate_test": 0.36666666666666664,
+ "n_rules": 3,
+ "n_conditions": 4,
+ "avg_conditions": 1.3333333333333333,
+ "semantic": {
+  "direction_agreement": 0.75,
+  "n_conditions_checked": 4,
+  "conditions": [
+   {
+    "feature": "PetalWidth",
+    "word": "HIGH",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.606,
+    "membership_others": 0.042
+   },
+   {
+    "feature": "PetalLength",
+    "word": "HIGH",
+    "class": 1,
+    "agrees": false,
+    "membership_class": 0.158,
+    "membership_others": 0.158
+   },
+   {
+    "feature": "SepalLength",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.109,
+    "membership_others": 0.029
+   },
+   {
+    "feature": "PetalLength-SepalWidth",
+    "word": "HIGH",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.672,
+    "membership_others": 0.181
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "PetalWidth",
+     "op": ">",
+     "thr_scaled": 0.6727539862641818,
+     "thr_original": 1.7146095670340364
+    }
+   ],
+   "class": "Iris-virginica",
+   "cf": 0.9459459459459459,
+   "meta": {
+    "why": "Virginica has the widest petals, and most of the missed virginica points have petal width above 1.7 cm.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "PetalLength",
+     "op": ">",
+     "thr_scaled": 0.2842777766713328,
+     "thr_original": 2.6203833270265973
+    },
+    {
+     "feature": "SepalLength",
+     "op": "<",
+     "thr_scaled": 0.6198191513489675,
+     "thr_original": 6.407385114586489
+    }
+   ],
+   "class": "Iris-versicolor",
+   "cf": 0.23076923076923078,
+   "meta": {
+    "why": "Missed versicolor have petals longer than setosa but shorter sepals than typical virginica.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "PetalLength-SepalWidth",
+     "op": ">",
+     "thr_scaled": 0.8668068042520205,
+     "thr_original": 2.7146248886513544
+    }
+   ],
+   "class": "Iris-virginica",
+   "cf": 1.0,
+   "meta": {
+    "why": "Missed virginica have a high petal-minus-sepal-width gap (median 2.3), while missed versicolor sit lower (median 1.6).",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF PetalWidth > 1.71 THEN Iris-virginica (CF 0.95)",
+  "IF PetalLength > 2.62 AND SepalLength < 6.41 THEN Iris-versicolor (CF 0.23)",
+  "IF PetalLength-SepalWidth > 2.71 THEN Iris-virginica (CF 1.00)",
+  "ELSE Iris-setosa"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.6333333333333333,
+   "fit_ba": 0.6666666666666666,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.9555555555555556,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "val_ba": 1.0,
+   "fit_ba": 0.9555555555555556,
+   "n_rules": 3
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength > 2.5 THEN Iris-versicolor",
+     "why": "Setosa petals are very short, so petal length above 2.5 cm separates the non-setosa flowers from setosa.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalWidth > 0.8 THEN Iris-versicolor",
+     "why": "Versicolor petals are medium width, so a petal width threshold between setosa and the larger classes captures the middle group.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalWidth > 1.7 THEN Iris-virginica",
+     "why": "Virginica has the widest petals, and most of the missed virginica points have petal width above 1.7 cm.",
+     "outcome": "accepted (+0.300 val BA)",
+     "accepted_rule": "IF PetalWidth > 1.7 THEN Iris-virginica"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.6333333333333333,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalWidth-SepalLength < -3 AND PetalWidth > 1 THEN Iris-versicolor",
+     "why": "The sepal width-length composite is markedly lower in missed versicolor, and the petal width condition excludes setosa.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalLength > 3 AND SepalLength < 6.5 THEN Iris-versicolor",
+     "why": "Missed versicolor have petals longer than setosa but shorter sepals than typical virginica.",
+     "outcome": "accepted (+0.333 val BA)",
+     "accepted_rule": "IF PetalLength > 3 AND SepalLength < 6.5 THEN Iris-versicolor"
+    },
+    {
+     "rule": "IF PetalWidth > 1 AND SepalWidth < 2.95 THEN Iris-versicolor",
+     "why": "Versicolor has mid-range petal width but narrower sepals than most virginica, so this pair separates the missed points from virginica.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength-SepalWidth > 2 THEN Iris-virginica",
+     "why": "Missed virginica have a high petal-minus-sepal-width gap (median 2.3), while missed versicolor sit lower (median 1.6).",
+     "outcome": "accepted (+0.033 val BA)",
+     "accepted_rule": "IF PetalLength-SepalWidth > 2 THEN Iris-virginica"
+    },
+    {
+     "rule": "IF PetalLength/SepalLength > 0.8 AND PetalWidth > 1.4 THEN Iris-virginica",
+     "why": "Missed virginica have a higher petal-to-sepal length ratio (median 0.83 vs 0.71) and wider petals than typical versicolor.",
+     "outcome": "rejected: no validation gain (-0.067)"
+    },
+    {
+     "rule": "IF PetalLength > 3 AND SepalLength-SepalWidth < 3 THEN Iris-versicolor",
+     "why": "Missed versicolor have a low sepal length-minus-width (median 2.7) that separates them from virginica (median 3.6).",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 1.0,
+   "n_rules": 3
+  }
+ ],
+ "stop_reason": "validation balanced accuracy is 1.0, so no new rule can pass the gate",
+ "fits": 22,
+ "runtime_s": 16.167776107788086,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "crisp_llm",
+ "llm_usage": {
+  "calls": 3,
+  "cached": 0,
+  "prompt_tokens": 7327,
+  "completion_tokens": 2796,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

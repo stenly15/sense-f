@@ -1,0 +1,352 @@
+{
+ "dataset": "glass",
+ "fold": 2,
+ "seed": 2,
+ "config": {
+  "mode": "crisp",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6",
+  "7"
+ ],
+ "default_class": "2",
+ "n_train": 171,
+ "n_test": 43,
+ "test": {
+  "accuracy": 0.3953488372093023,
+  "balanced_accuracy": 0.3277777777777778,
+  "macro_f1": 0.2688888888888889
+ },
+ "train": {
+  "accuracy": 0.4678362573099415,
+  "balanced_accuracy": 0.3924058834964039,
+  "macro_f1": 0.319937641723356
+ },
+ "val_ba_final_loop": 0.37777777777777777,
+ "else_rate_test": 0.813953488372093,
+ "n_rules": 2,
+ "n_conditions": 2,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 2,
+  "conditions": [
+   {
+    "feature": "Ba",
+    "word": "HIGH",
+    "class": 5,
+    "agrees": true,
+    "membership_class": 0.047,
+    "membership_others": 0.009
+   },
+   {
+    "feature": "Ca",
+    "word": "HIGH",
+    "class": 3,
+    "agrees": true,
+    "membership_class": 0.157,
+    "membership_others": 0.033
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Ba",
+     "op": ">",
+     "thr_scaled": 0.11690967852867147,
+     "thr_original": 0.3682654873653151
+    }
+   ],
+   "class": "7",
+   "cf": 0.7421794735350243,
+   "meta": {
+    "why": "Headlamp glass often contains barium, while the default building-window class almost never does (97% of class 2 has Ba near 0).",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Ca",
+     "op": ">",
+     "thr_scaled": 0.5727751434462541,
+     "thr_original": 10.89047164152478
+    }
+   ],
+   "class": "5",
+   "cf": 0.33125487139516757,
+   "meta": {
+    "why": "Container glass misses from class 5 have very low Mg and higher Ca than typical class 2 windows.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Ba > 0.368 THEN 7 (CF 0.74)",
+  "IF Ca > 10.9 THEN 5 (CF 0.33)",
+  "ELSE 2"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.16666666666666666,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.31628303495311166,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.37777777777777777,
+   "fit_ba": 0.3987105711849958,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "val_ba": 0.37777777777777777,
+   "fit_ba": 0.3987105711849958,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.37777777777777777,
+   "fit_ba": 0.3987105711849958,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.37777777777777777,
+   "fit_ba": 0.3987105711849958,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.37777777777777777,
+   "fit_ba": 0.3987105711849958,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mg < 0.5 THEN 7",
+     "why": "Headlamp fragments are typically low in magnesium (78% of missed class 7 have Mg near 0), unlike most building glass.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Al < 1.2 THEN 1",
+     "why": "Float building windows tend to have lower aluminium than the non-float default class, as seen in the missed class 1 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ba > 0.3 THEN 7",
+     "why": "Headlamp glass often contains barium, while the default building-window class almost never does (97% of class 2 has Ba near 0).",
+     "outcome": "accepted (+0.167 val BA)",
+     "accepted_rule": "IF Ba > 0.3 THEN 7"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.3333333333333333,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Na > 13.2 AND K < 0.55 THEN 3",
+     "why": "Vehicle float-glass misses from class 3 show higher Na and lower K than the class 2 points they are confused with.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mg < 1 AND Ca > 9.5 THEN 5",
+     "why": "Container glass misses from class 5 have very low Mg and higher Ca than typical class 2 windows.",
+     "outcome": "accepted (+0.044 val BA) [pruned]",
+     "accepted_rule": "IF Ca > 9.5 THEN 5"
+    },
+    {
+     "rule": "IF Al/Mg < 0.35 THEN 1",
+     "why": "Class 1 misses have low Al relative to Mg, and this composite separates them from class 2 better than either part.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.37777777777777777,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al < 1.1 AND Ca > 8.5 THEN 1",
+     "why": "Class 1 points missed as 2 have lower Al and higher Ca than correctly predicted 2s.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ca > 8.5 AND Al < 1.3 THEN 3",
+     "why": "Class 3 points missed as 2 combine higher Ca with lower Al, similar to the class 1 pattern but for vehicle float glass.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Al > 2.2 THEN 6",
+     "why": "Tableware is never predicted, so a high-aluminium condition is a guess to capture some of its points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.37777777777777777,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF K < 0.3 AND Ca > 8.5 THEN 3",
+     "why": "The missed vehicle-window points have low K and higher Ca than typical class-2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K < 0.1 AND Al < 1 THEN 2",
+     "why": "Very low K with low Al marks the non-float class-2 fragments that R2 wrongly sends to class 5.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Al < 1.2 AND Mg > 3.4 THEN 1",
+     "why": "Float building windows tend to have lower Al and high Mg, and the missed class-1 points cluster in that region.",
+     "outcome": "rejected: no validation gain (-0.009)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.37777777777777777,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Ca/Al > 7 THEN 1",
+     "why": "Class 1 fragments in the missed set have low aluminium and high calcium, giving a high Ca/Al ratio that separates them from class 2.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ca/Al > 6.5 AND K < 0.3 THEN 3",
+     "why": "Class 3 misclassified as 2 shows high Ca relative to Al and very low K, so this combination should isolate vehicle float glass.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ca > 10.8 AND Al > 1 THEN 5",
+     "why": "Adding an aluminium floor removes the class 2 false alarms that R2 captures, since true containers have higher Al.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.37777777777777777,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RI > 1.52 AND Al < 1.3 THEN 1",
+     "why": "Missed class-1 points have higher RI and lower Al than correctly predicted class-2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K/Na < 0.01 THEN 2",
+     "why": "Class-2 points wrongly predicted as 5 have a much lower K/Na composite than true containers.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ca > 8.5 AND Na > 13.4 THEN 3",
+     "why": "Missed vehicle-float points combine higher Ca and higher Na than the building-window class-2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.37777777777777777,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 41,
+ "runtime_s": 29.51746702194214,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "crisp_llm",
+ "llm_usage": {
+  "calls": 6,
+  "cached": 0,
+  "prompt_tokens": 20850,
+  "completion_tokens": 5847,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

@@ -1,0 +1,407 @@
+{
+ "dataset": "iris",
+ "fold": 3,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": true,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "Iris-setosa",
+  "Iris-versicolor",
+  "Iris-virginica"
+ ],
+ "default_class": "Iris-setosa",
+ "n_train": 120,
+ "n_test": 30,
+ "test": {
+  "accuracy": 0.9333333333333333,
+  "balanced_accuracy": 0.9333333333333332,
+  "macro_f1": 0.9333333333333332
+ },
+ "train": {
+  "accuracy": 0.9583333333333334,
+  "balanced_accuracy": 0.9583333333333334,
+  "macro_f1": 0.9583268218992552
+ },
+ "val_ba_final_loop": 0.9666666666666667,
+ "else_rate_test": 0.3333333333333333,
+ "n_rules": 3,
+ "n_conditions": 3,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 3,
+  "conditions": [
+   {
+    "feature": "PetalLength",
+    "word": "HIGH",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.549,
+    "membership_others": 0.053
+   },
+   {
+    "feature": "PetalLength",
+    "word": "MEDIUM",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.859,
+    "membership_others": 0.29
+   },
+   {
+    "feature": "PetalWidth",
+    "word": "MEDIUM",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.867,
+    "membership_others": 0.259
+   }
+  ],
+  "partition_shift_mean": 0.11814496710371866,
+  "partition_shift_max": 0.183899945458874,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "PetalLength",
+     "term": "HIGH"
+    }
+   ],
+   "class": "Iris-virginica",
+   "cf": 0.8553135961920887,
+   "meta": {
+    "why": "Large petal length marks the class_3 points that were wrongly predicted as class_1.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "PetalLength",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "Iris-versicolor",
+   "cf": 0.8683359797807055,
+   "meta": {
+    "why": "Mid-range petal length separates the class_2 points that were wrongly predicted as class_1.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "PetalWidth",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "Iris-versicolor",
+   "cf": 0.35327007605806043,
+   "meta": {
+    "why": "The missed class_2 points have petal length HIGH but petal width only MEDIUM, which separates them from the class_3 pattern.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF PetalLength is HIGH THEN Iris-virginica (CF 0.86)   [PetalLength HIGH = starts at 4.71, fully from 5]",
+  "IF PetalLength is MEDIUM THEN Iris-versicolor (CF 0.87)   [PetalLength MEDIUM = from 1.69 to 5, peak at 4.71]",
+  "IF PetalWidth is MEDIUM THEN Iris-versicolor (CF 0.35)   [PetalWidth MEDIUM = from 0.236 to 2.48, peak at 1.08]",
+  "ELSE Iris-setosa"
+ ],
+ "partitions": {
+  "PetalLength": {
+   "scaled": [
+    0.1017,
+    0.6225,
+    0.6725
+   ],
+   "original": [
+    1.6898590509844083,
+    4.710531209528473,
+    5.000531209528473
+   ],
+   "terms": {
+    "LOW": "fully up to 1.69, gone by 4.71",
+    "MEDIUM": "from 1.69 to 5, peak at 4.71",
+    "HIGH": "starts at 4.71, fully from 5"
+   }
+  },
+  "PetalWidth": {
+   "scaled": [
+    0.0566,
+    0.4065,
+    0.9929
+   ],
+   "original": [
+    0.2357892049602464,
+    1.075654520383549,
+    2.4829267655870417
+   ],
+   "terms": {
+    "LOW": "fully up to 0.236, gone by 1.08",
+    "MEDIUM": "from 0.236 to 2.48, peak at 1.08",
+    "HIGH": "starts at 1.08, fully from 2.48"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9333333333333332,
+   "fit_ba": 0.9555555555555556,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.9555555555555556,
+   "n_rules": 3
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.9555555555555556,
+   "n_rules": 3
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.9555555555555556,
+   "n_rules": 3
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.9555555555555556,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.9555555555555556,
+   "n_rules": 3
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength is HIGH THEN Iris-virginica",
+     "why": "Large petal length marks the class_3 points that were wrongly predicted as class_1.",
+     "outcome": "accepted (+0.333 val BA)",
+     "accepted_rule": "IF PetalLength is HIGH THEN Iris-virginica"
+    },
+    {
+     "rule": "IF PetalWidth is HIGH THEN Iris-virginica",
+     "why": "Large petal width also separates class_3 from the class_1 points that were wrongly predicted.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF PetalLength is MEDIUM THEN Iris-versicolor",
+     "why": "Mid-range petal length separates the class_2 points that were wrongly predicted as class_1.",
+     "outcome": "accepted (+0.267 val BA)",
+     "accepted_rule": "IF PetalLength is MEDIUM THEN Iris-versicolor"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 0.9333333333333332,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength is HIGH AND PetalWidth is MEDIUM THEN Iris-versicolor",
+     "why": "The missed class_2 points have petal length HIGH but petal width only MEDIUM, which separates them from the class_3 pattern.",
+     "outcome": "accepted (+0.033 val BA) [pruned]",
+     "accepted_rule": "IF PetalWidth is MEDIUM THEN Iris-versicolor"
+    },
+    {
+     "rule": "IF PetalWidth is HIGH AND PetalLength is MEDIUM THEN Iris-virginica",
+     "why": "The two missed class_3 points have petal width near HIGH while petal length is still MEDIUM, a combination the single x4 rule could not isolate.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF PetalWidth is HIGH AND SepalLength is HIGH THEN Iris-virginica",
+     "why": "Class_3 points tend to have both large petal width and large sepal length, while class_2 points rarely do.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 3
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength-SepalWidth is HIGH THEN Iris-virginica",
+     "why": "The composite x3-x2 is higher in the class_3 points that were missed as class_2, so a HIGH composite should favour class_3.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF SepalLength/PetalLength is LOW THEN Iris-virginica",
+     "why": "The composite x1/x3 is lower in the missed class_3 points, so a LOW composite should point to class_3 over class_2.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF PetalWidth is MEDIUM AND SepalLength is MEDIUM THEN Iris-versicolor",
+     "why": "Class_2 points with MEDIUM x4 that were predicted as class_3 sit at MEDIUM x1, which may separate them from class_3 points with HIGH x1.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 3
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalWidth is HIGH AND SepalWidth is MEDIUM THEN Iris-virginica",
+     "why": "Missed class_3 points have high x4, and class_3 points with x4 HIGH often have medium x2, which separates them from class_2.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF SepalLength is LOW AND PetalLength is MEDIUM THEN Iris-versicolor",
+     "why": "Missed class_2 points lean toward low x1 while keeping medium x3, a region where class_3 is rare.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF SepalLength is MEDIUM AND PetalWidth is HIGH THEN Iris-virginica",
+     "why": "Class_3 points with high x4 are mostly at medium x1, while class_2 points with high x4 sit at lower x1 and x3.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 3
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalLength/PetalLength is HIGH THEN Iris-versicolor",
+     "why": "The x1/x3 composite is lower in the class_3 points that were misclassified as class_2, so high values point toward class_2.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalLength-SepalWidth is MEDIUM THEN Iris-versicolor",
+     "why": "The x3-x2 composite is higher in the misclassified class_3 points, so a medium value should favor class_2 over class_3.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF SepalLength is HIGH AND PetalWidth is MEDIUM THEN Iris-virginica",
+     "why": "Class_2 errors have lower x1 than correct class_3 points, so high x1 combined with medium x4 should separate class_3 from class_2.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength is MEDIUM AND PetalWidth is HIGH THEN Iris-virginica",
+     "why": "Missed class_3 points sit at mid x3 with high x4, while class_2 points with high x4 usually have lower x3.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF PetalLength is MEDIUM AND SepalWidth is LOW THEN Iris-versicolor",
+     "why": "Class_2 points that were predicted as class_3 have low x2 at mid x3, a pattern the class_3 points rarely share.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF PetalLength-SepalWidth is HIGH AND PetalWidth is HIGH THEN Iris-virginica",
+     "why": "Combining the high x3-x2 composite with high x4 should separate the class_3 points that were missed as class_2.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 3
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 39,
+ "runtime_s": 35.63181018829346,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm_anon",
+ "llm_usage": {
+  "calls": 6,
+  "cached": 0,
+  "prompt_tokens": 15300,
+  "completion_tokens": 7584,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

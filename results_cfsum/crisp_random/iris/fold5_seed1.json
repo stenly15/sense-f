@@ -1,0 +1,182 @@
+{
+ "dataset": "iris",
+ "fold": 5,
+ "seed": 1,
+ "config": {
+  "mode": "crisp",
+  "proposer": "random",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "random",
+ "classes": [
+  "Iris-setosa",
+  "Iris-versicolor",
+  "Iris-virginica"
+ ],
+ "default_class": "Iris-setosa",
+ "n_train": 120,
+ "n_test": 30,
+ "test": {
+  "accuracy": 0.7666666666666667,
+  "balanced_accuracy": 0.7666666666666666,
+  "macro_f1": 0.7545579635362918
+ },
+ "train": {
+  "accuracy": 0.8833333333333333,
+  "balanced_accuracy": 0.8833333333333334,
+  "macro_f1": 0.8825018622936566
+ },
+ "val_ba_final_loop": 1.0,
+ "else_rate_test": 0.4666666666666667,
+ "n_rules": 2,
+ "n_conditions": 3,
+ "avg_conditions": 1.5,
+ "semantic": {
+  "direction_agreement": 0.6666666666666666,
+  "n_conditions_checked": 3,
+  "conditions": [
+   {
+    "feature": "PetalWidth",
+    "word": "HIGH",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.594,
+    "membership_others": 0.036
+   },
+   {
+    "feature": "SepalWidth",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.394,
+    "membership_others": 0.217
+   },
+   {
+    "feature": "PetalLength",
+    "word": "HIGH",
+    "class": 1,
+    "agrees": false,
+    "membership_class": 0.104,
+    "membership_others": 0.468
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "PetalWidth",
+     "op": ">",
+     "thr_scaled": 0.6750820782815805,
+     "thr_original": 1.7201969878757932
+    }
+   ],
+   "class": "Iris-virginica",
+   "cf": 1.0,
+   "meta": {
+    "proposer": "random"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "SepalWidth",
+     "op": "<",
+     "thr_scaled": 0.40190840986420867,
+     "thr_original": 2.964580183674101
+    },
+    {
+     "feature": "PetalLength",
+     "op": ">",
+     "thr_scaled": 0.21110857704319969,
+     "thr_original": 2.2455406045548783
+    }
+   ],
+   "class": "Iris-versicolor",
+   "cf": 0.2608695652173913,
+   "meta": {
+    "proposer": "random"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF PetalWidth > 1.72 THEN Iris-virginica (CF 1.00)",
+  "IF SepalWidth < 2.96 AND PetalLength > 2.25 THEN Iris-versicolor (CF 0.26)",
+  "ELSE Iris-setosa"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 1.0,
+   "fit_ba": 0.9666666666666667,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalWidth > 1.9 THEN Iris-virginica",
+     "why": "",
+     "outcome": "accepted (+0.333 val BA)",
+     "accepted_rule": "IF PetalWidth > 1.9 THEN Iris-virginica"
+    },
+    {
+     "rule": "IF SepalWidth < 3 AND PetalLength > 1.5 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "accepted (+0.300 val BA)",
+     "accepted_rule": "IF SepalWidth < 3 AND PetalLength > 1.5 THEN Iris-versicolor"
+    },
+    {
+     "rule": "IF SepalLength > 5.6 AND SepalWidth < 2.8 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "accepted (+0.033 val BA) [pruned]",
+     "accepted_rule": "IF SepalWidth < 2.8 THEN Iris-versicolor"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 3,
+   "removed": [
+    "IF SepalWidth < 2.81 THEN Iris-versicolor"
+   ],
+   "val_ba": 1.0,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "validation balanced accuracy is 1.0, so no new rule can pass the gate",
+ "fits": 10,
+ "runtime_s": 0.22618389129638672,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "crisp_random",
+ "llm_usage": null,
+ "llm_model": null,
+ "llm_settings": null,
+ "brief_unmatched": []
+}

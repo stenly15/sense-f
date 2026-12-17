@@ -1,0 +1,201 @@
+{
+ "dataset": "iris",
+ "fold": 1,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "Iris-setosa",
+  "Iris-versicolor",
+  "Iris-virginica"
+ ],
+ "default_class": "Iris-setosa",
+ "n_train": 120,
+ "n_test": 30,
+ "test": {
+  "accuracy": 0.9666666666666667,
+  "balanced_accuracy": 0.9666666666666667,
+  "macro_f1": 0.9665831244778613
+ },
+ "train": {
+  "accuracy": 0.9416666666666667,
+  "balanced_accuracy": 0.9416666666666668,
+  "macro_f1": 0.941437908496732
+ },
+ "val_ba_final_loop": 1.0,
+ "else_rate_test": 0.36666666666666664,
+ "n_rules": 2,
+ "n_conditions": 2,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 2,
+  "conditions": [
+   {
+    "feature": "PetalLength",
+    "word": "HIGH",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.582,
+    "membership_others": 0.093
+   },
+   {
+    "feature": "PetalLength",
+    "word": "MEDIUM",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.798,
+    "membership_others": 0.288
+   }
+  ],
+  "partition_shift_mean": 0.17777553274306138,
+  "partition_shift_max": 0.17777553274306138,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "PetalLength",
+     "term": "HIGH"
+    }
+   ],
+   "class": "Iris-virginica",
+   "cf": 0.700403421332403,
+   "meta": {
+    "why": "Virginica has the longest petals, so high petal length points to it.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "PetalLength",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "Iris-versicolor",
+   "cf": 0.8440746327964447,
+   "meta": {
+    "why": "Versicolor has medium petal length, well above the small setosa petals, and this separates it from setosa.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF PetalLength is HIGH THEN Iris-virginica (CF 0.70)   [PetalLength HIGH = starts at 4.62, fully from 4.9]",
+  "IF PetalLength is MEDIUM THEN Iris-versicolor (CF 0.84)   [PetalLength MEDIUM = from 1.47 to 4.9, peak at 4.62]",
+  "ELSE Iris-setosa"
+ ],
+ "partitions": {
+  "PetalLength": {
+   "scaled": [
+    0.0833,
+    0.6345,
+    0.6845
+   ],
+   "original": [
+    1.4749616099063496,
+    4.61646200774274,
+    4.90146200774274
+   ],
+   "terms": {
+    "LOW": "fully up to 1.47, gone by 4.62",
+    "MEDIUM": "from 1.47 to 4.9, peak at 4.62",
+    "HIGH": "starts at 4.62, fully from 4.9"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 1.0,
+   "fit_ba": 0.9222222222222222,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength is HIGH THEN Iris-virginica",
+     "why": "Virginica has the longest petals, so high petal length points to it.",
+     "outcome": "accepted (+0.333 val BA)",
+     "accepted_rule": "IF PetalLength is HIGH THEN Iris-virginica"
+    },
+    {
+     "rule": "IF PetalLength is MEDIUM THEN Iris-versicolor",
+     "why": "Versicolor has medium petal length, well above the small setosa petals, and this separates it from setosa.",
+     "outcome": "accepted (+0.333 val BA)",
+     "accepted_rule": "IF PetalLength is MEDIUM THEN Iris-versicolor"
+    },
+    {
+     "rule": "IF PetalWidth is HIGH THEN Iris-virginica",
+     "why": "Virginica has the widest petals, so high petal width points to it.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 1.0,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "validation balanced accuracy is 1.0, so no new rule can pass the gate",
+ "fits": 6,
+ "runtime_s": 3.5456490516662598,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm",
+ "llm_usage": {
+  "calls": 1,
+  "cached": 0,
+  "prompt_tokens": 2408,
+  "completion_tokens": 223,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

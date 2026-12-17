@@ -1,0 +1,312 @@
+{
+ "dataset": "glass",
+ "fold": 4,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6",
+  "7"
+ ],
+ "default_class": "2",
+ "n_train": 171,
+ "n_test": 43,
+ "test": {
+  "accuracy": 0.4186046511627907,
+  "balanced_accuracy": 0.25,
+  "macro_f1": 0.19259259259259257
+ },
+ "train": {
+  "accuracy": 0.4269005847953216,
+  "balanced_accuracy": 0.2536231884057971,
+  "macro_f1": 0.2067099567099567
+ },
+ "val_ba_final_loop": 0.25,
+ "else_rate_test": 0.9069767441860465,
+ "n_rules": 1,
+ "n_conditions": 1,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 1,
+  "conditions": [
+   {
+    "feature": "Ba",
+    "word": "MEDIUM",
+    "class": 5,
+    "agrees": true,
+    "membership_class": 0.509,
+    "membership_others": 0.004
+   }
+  ],
+  "partition_shift_mean": 0.030558823169634774,
+  "partition_shift_max": 0.030558823169634774,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Ba",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "7",
+   "cf": 0.8872433314734324,
+   "meta": {
+    "why": "Headlamp fragments have much more barium than class 2, and most missed class 7 points sit at MEDIUM Ba.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Ba is MEDIUM THEN 7 (CF 0.89)   [Ba MEDIUM = from 6.37e-07 to 2.2, peak at 1.3]",
+  "ELSE 2"
+ ],
+ "partitions": {
+  "Ba": {
+   "scaled": [
+    0.0,
+    0.5917,
+    1.0
+   ],
+   "original": [
+    6.370921918894078e-07,
+    1.3009181202441362,
+    2.1986997038271
+   ],
+   "terms": {
+    "LOW": "fully up to 6.37e-07, gone by 1.3",
+    "MEDIUM": "from 6.37e-07 to 2.2, peak at 1.3",
+    "HIGH": "starts at 1.3, fully from 2.2"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.16666666666666666,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.25,
+   "fit_ba": 0.2549019607843137,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.25,
+   "fit_ba": 0.2549019607843137,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.25,
+   "fit_ba": 0.2549019607843137,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "val_ba": 0.25,
+   "fit_ba": 0.2549019607843137,
+   "n_rules": 1
+  },
+  {
+   "round": 5,
+   "val_ba": 0.25,
+   "fit_ba": 0.2549019607843137,
+   "n_rules": 1
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mg is LOW THEN 7",
+     "why": "Most missed headlamp fragments have near-zero magnesium, while class 2 mostly has MEDIUM or HIGH Mg.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Al is LOW AND Ca is MEDIUM THEN 1",
+     "why": "Float-processed building windows in the missed set tend to have low aluminium and medium calcium, a pattern less common in class 2.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ba is MEDIUM THEN 7",
+     "why": "Headlamp fragments have much more barium than class 2, and most missed class 7 points sit at MEDIUM Ba.",
+     "outcome": "accepted (+0.083 val BA)",
+     "accepted_rule": "IF Ba is MEDIUM THEN 7"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.25,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mg is LOW AND Al is HIGH THEN 7",
+     "why": "Headlamp glass is low in Mg and high in Al, which separates class 7 from the class 2 points it is currently absorbed into.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K is LOW AND Ca is MEDIUM THEN 3",
+     "why": "The missed vehicle-float points combine low K with medium Ca, a pattern the current rule base sends to class 2.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF RI is HIGH THEN 1",
+     "why": "Float-processed class 1 points have a higher median refractive index than the class 2 points they are confused with.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.25,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al is LOW AND Ca is HIGH THEN 1",
+     "why": "Missed class-1 points have lower Al and higher Ca than correctly predicted class-2 points, so this targets float glass with that profile.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mg is LOW AND Na is HIGH THEN 7",
+     "why": "Headlamp fragments in the error list have near-zero Mg and higher Na than the class-2 points they are confused with.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K is LOW AND Si is HIGH THEN 3",
+     "why": "Missed class-3 points have lower K and slightly higher Si than the correctly predicted class-2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.25,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mg is LOW AND Al is MEDIUM THEN 7",
+     "why": "Headlamps in the missed set have low Mg with mid-to-high Al, a combination not yet tested with Mg LOW.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Al is LOW AND Si is MEDIUM THEN 1",
+     "why": "Missed class-1 points have lower Al than correctly predicted class-2 points, and Si MEDIUM is their typical level.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K is LOW AND Al is LOW THEN 3",
+     "why": "Missed class-3 points are mostly low in both K and Al, which separates them from the class-2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.25,
+   "n_rules": 1
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al is LOW AND Na is MEDIUM THEN 1",
+     "why": "Class 1 misses sit at lower Al than correctly predicted class 2 points, and Na is mid-range for most of them.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K is LOW AND Na is MEDIUM THEN 3",
+     "why": "Missed class 3 points are mostly LOW in K, and their Na is typically mid-range rather than high.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mg-Na is LOW THEN 7",
+     "why": "The Mg-Na composite separates class 7 from class 2 better than either feature alone, since headlamp fragments have low Mg and higher Na.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.25,
+   "n_rules": 1
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 38,
+ "runtime_s": 25.139834880828857,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm",
+ "llm_usage": {
+  "calls": 5,
+  "cached": 0,
+  "prompt_tokens": 19693,
+  "completion_tokens": 5015,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

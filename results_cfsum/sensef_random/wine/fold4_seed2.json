@@ -1,0 +1,397 @@
+{
+ "dataset": "wine",
+ "fold": 4,
+ "seed": 2,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "random",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "random",
+ "classes": [
+  "1",
+  "2",
+  "3"
+ ],
+ "default_class": "2",
+ "n_train": 143,
+ "n_test": 35,
+ "test": {
+  "accuracy": 0.5142857142857142,
+  "balanced_accuracy": 0.5079365079365079,
+  "macro_f1": 0.430416068866571
+ },
+ "train": {
+  "accuracy": 0.6503496503496503,
+  "balanced_accuracy": 0.6464237516869096,
+  "macro_f1": 0.5498417721518988
+ },
+ "val_ba_final_loop": 0.6428571428571429,
+ "else_rate_test": 0.7428571428571429,
+ "n_rules": 2,
+ "n_conditions": 2,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 2,
+  "conditions": [
+   {
+    "feature": "OD280/OD315",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.729,
+    "membership_others": 0.06
+   },
+   {
+    "feature": "MalicAcid",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.581,
+    "membership_others": 0.365
+   }
+  ],
+  "partition_shift_mean": 0.14845889932783585,
+  "partition_shift_max": 0.15656757978624095,
+  "squeezed_terms": 1
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "OD280/OD315",
+     "term": "LOW"
+    }
+   ],
+   "class": "3",
+   "cf": 0.8127089497689757,
+   "meta": {
+    "proposer": "random"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "MalicAcid",
+     "term": "LOW"
+    }
+   ],
+   "class": "2",
+   "cf": 0.9512819841934333,
+   "meta": {
+    "proposer": "random"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF OD280/OD315 is LOW THEN 3 (CF 0.81)   [OD280/OD315 LOW = fully up to 1.99, gone by 2.21]",
+  "IF MalicAcid is LOW THEN 2 (CF 0.95)   [MalicAcid LOW = fully up to 1.1, gone by 1.35]",
+  "ELSE 2"
+ ],
+ "partitions": {
+  "OD280/OD315": {
+   "scaled": [
+    0.2641,
+    0.3447,
+    0.9984
+   ],
+   "original": [
+    1.9910904219329355,
+    2.210972899078846,
+    3.995649230313452
+   ],
+   "terms": {
+    "LOW": "fully up to 1.99, gone by 2.21",
+    "MEDIUM": "from 1.99 to 4, peak at 2.21",
+    "HIGH": "starts at 2.21, fully from 4"
+   }
+  },
+  "MalicAcid": {
+   "scaled": [
+    0.071,
+    0.121,
+    0.9803
+   ],
+   "original": [
+    1.0993623162939365,
+    1.3523623162939367,
+    5.700304138844862
+   ],
+   "terms": {
+    "LOW": "fully up to 1.1, gone by 1.35",
+    "MEDIUM": "from 1.1 to 5.7, peak at 1.35",
+    "HIGH": "starts at 1.35, fully from 5.7"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "val_ba": 0.6190476190476191,
+   "fit_ba": 0.6319165998396151,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.6428571428571429,
+   "fit_ba": 0.6474204758086074,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.6428571428571429,
+   "fit_ba": 0.6474204758086074,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.6428571428571429,
+   "fit_ba": 0.6474204758086074,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.6428571428571429,
+   "fit_ba": 0.6474204758086074,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "val_ba": 0.6428571428571429,
+   "fit_ba": 0.6474204758086074,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF MalicAcid is MEDIUM AND OD280/OD315 is LOW THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TotalPhenols is HIGH THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF OD280/OD315 is MEDIUM THEN 1",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.024)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Ash is HIGH THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF flavanoids is MEDIUM THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF OD280/OD315 is LOW AND Magnesium is LOW THEN 3",
+     "why": "",
+     "outcome": "accepted (+0.286 val BA) [pruned]",
+     "accepted_rule": "IF OD280/OD315 is LOW THEN 3"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.6190476190476191,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF AlcalinityOfAsh is HIGH THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF ColorIntensity is LOW THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF MalicAcid is LOW AND NonflavanoidsPhenols is LOW THEN 2",
+     "why": "",
+     "outcome": "accepted (+0.024 val BA) [pruned]",
+     "accepted_rule": "IF MalicAcid is LOW THEN 2"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.6428571428571429,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF NonflavanoidsPhenols is LOW AND Alcohol is HIGH THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Hue is HIGH AND NonflavanoidsPhenols is HIGH THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Proanthocyanins is HIGH AND ColorIntensity is LOW THEN 1",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6428571428571429,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF AlcalinityOfAsh is LOW AND Proanthocyanins is LOW THEN 3",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF TotalPhenols is LOW AND ColorIntensity is LOW THEN 3",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF Ash is LOW AND flavanoids is LOW THEN 3",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.010)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6428571428571429,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proanthocyanins is LOW THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TotalPhenols is HIGH THEN 3",
+     "why": "",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Alcohol is MEDIUM AND Hue is HIGH THEN 2",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6428571428571429,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Magnesium is LOW THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF flavanoids is HIGH THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alcohol is MEDIUM THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6428571428571429,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 41,
+ "runtime_s": 3.105189561843872,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_random",
+ "llm_usage": null,
+ "llm_model": null,
+ "llm_settings": null,
+ "brief_unmatched": []
+}

@@ -1,0 +1,485 @@
+{
+ "dataset": "newthyroid",
+ "fold": 5,
+ "seed": 2,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "random",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "random",
+ "classes": [
+  "3",
+  "2",
+  "1"
+ ],
+ "default_class": "1",
+ "n_train": 172,
+ "n_test": 43,
+ "test": {
+  "accuracy": 0.7906976744186046,
+  "balanced_accuracy": 0.811111111111111,
+  "macro_f1": 0.7482323232323232
+ },
+ "train": {
+  "accuracy": 0.9069767441860465,
+  "balanced_accuracy": 0.9333333333333332,
+  "macro_f1": 0.8836594691857851
+ },
+ "val_ba_final_loop": 0.9555555555555556,
+ "else_rate_test": 0.5813953488372093,
+ "n_rules": 3,
+ "n_conditions": 4,
+ "avg_conditions": 1.3333333333333333,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 4,
+  "conditions": [
+   {
+    "feature": "TSH_value-Triiodothyronine",
+    "word": "MEDIUM",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.557,
+    "membership_others": 0.291
+   },
+   {
+    "feature": "Thyroxin-TSH_value",
+    "word": "HIGH",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.814,
+    "membership_others": 0.436
+   },
+   {
+    "feature": "Thyroxin-TSH_value",
+    "word": "LOW",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.307,
+    "membership_others": 0.0
+   },
+   {
+    "feature": "Triiodothyronine-Thyroidstimulating",
+    "word": "MEDIUM",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.615,
+    "membership_others": 0.325
+   }
+  ],
+  "partition_shift_mean": 0.13605747357160228,
+  "partition_shift_max": 0.18435849550327185,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "TSH_value-Triiodothyronine",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "3",
+   "cf": 0.7648910676717852,
+   "meta": {
+    "proposer": "random"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Thyroxin-TSH_value",
+     "term": "HIGH"
+    }
+   ],
+   "class": "2",
+   "cf": 0.8087127930948873,
+   "meta": {
+    "proposer": "random"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Thyroxin-TSH_value",
+     "term": "LOW"
+    },
+    {
+     "feature": "Triiodothyronine-Thyroidstimulating",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "3",
+   "cf": 0.9113436704342206,
+   "meta": {
+    "proposer": "random"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF TSH_value-Triiodothyronine is MEDIUM THEN 3 (CF 0.76)   [TSH_value-Triiodothyronine MEDIUM = from 1.96 to 48.1, peak at 4.81]",
+  "IF Thyroxin-TSH_value is HIGH THEN 2 (CF 0.81)   [Thyroxin-TSH_value HIGH = starts at 8.78, fully from 12.3]",
+  "IF Thyroxin-TSH_value is LOW AND Triiodothyronine-Thyroidstimulating is MEDIUM THEN 3 (CF 0.91)   [Thyroxin-TSH_value LOW = fully up to -38.8, gone by 8.78; Triiodothyronine-Thyroidstimulating MEDIUM = from -34 to 4.14, peak at -8.36]",
+  "ELSE 1"
+ ],
+ "partitions": {
+  "TSH_value-Triiodothyronine": {
+   "scaled": [
+    0.1845,
+    0.2345,
+    0.9943
+   ],
+   "original": [
+    1.9646414420811062,
+    4.813741442081104,
+    48.10800600443049
+   ],
+   "terms": {
+    "LOW": "fully up to 1.96, gone by 4.81",
+    "MEDIUM": "from 1.96 to 48.1, peak at 4.81",
+    "HIGH": "starts at 4.81, fully from 48.1"
+   }
+  },
+  "Thyroxin-TSH_value": {
+   "scaled": [
+    0.1031,
+    0.7793,
+    0.8293
+   ],
+   "original": [
+    -38.84063039095181,
+    8.778450054394298,
+    12.299350054394296
+   ],
+   "terms": {
+    "LOW": "fully up to -38.8, gone by 8.78",
+    "MEDIUM": "from -38.8 to 12.3, peak at 8.78",
+    "HIGH": "starts at 8.78, fully from 12.3"
+   }
+  },
+  "Triiodothyronine-Thyroidstimulating": {
+   "scaled": [
+    0.0155,
+    0.6299,
+    0.9297
+   ],
+   "original": [
+    -33.97224400121217,
+    -8.360796967293098,
+    4.135512292569693
+   ],
+   "terms": {
+    "LOW": "fully up to -34, gone by -8.36",
+    "MEDIUM": "from -34 to 4.14, peak at -8.36",
+    "HIGH": "starts at -8.36, fully from 4.14"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.7206349206349206,
+   "fit_ba": 0.7174603174603176,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "val_ba": 0.888888888888889,
+   "fit_ba": 0.837037037037037,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "val_ba": 0.888888888888889,
+   "fit_ba": 0.837037037037037,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9555555555555556,
+   "fit_ba": 0.8925925925925925,
+   "n_rules": 3
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9555555555555556,
+   "fit_ba": 0.8925925925925925,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "val_ba": 0.9555555555555556,
+   "fit_ba": 0.8925925925925925,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "val_ba": 0.9555555555555556,
+   "fit_ba": 0.8925925925925925,
+   "n_rules": 3
+  },
+  {
+   "round": 8,
+   "val_ba": 0.9555555555555556,
+   "fit_ba": 0.8925925925925925,
+   "n_rules": 3
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF T3resin is HIGH THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TSH_value-Triiodothyronine is MEDIUM AND TSH_value is HIGH THEN 3",
+     "why": "",
+     "outcome": "accepted (+0.256 val BA) [pruned]",
+     "accepted_rule": "IF TSH_value-Triiodothyronine is MEDIUM THEN 3"
+    },
+    {
+     "rule": "IF Triiodothyronine is MEDIUM AND Thyroidstimulating is LOW THEN 2",
+     "why": "",
+     "outcome": "accepted (+0.132 val BA) [pruned]",
+     "accepted_rule": "IF Triiodothyronine is MEDIUM THEN 2"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 0.7206349206349206,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Triiodothyronine/Thyroidstimulating is MEDIUM THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TSH_value is HIGH AND T3resin is LOW THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Thyroxin-TSH_value is HIGH AND Thyroxin-Thyroidstimulating is LOW THEN 2",
+     "why": "",
+     "outcome": "accepted (+0.168 val BA) [pruned]",
+     "accepted_rule": "IF Thyroxin-TSH_value is HIGH THEN 2"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF Triiodothyronine is MEDIUM THEN 2"
+   ],
+   "val_ba": 0.888888888888889,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroidstimulating is HIGH AND T3resin is MEDIUM THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Triiodothyronine is MEDIUM AND T3resin is HIGH THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Triiodothyronine is MEDIUM AND Thyroxin is HIGH THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.888888888888889,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroxin-TSH_value is HIGH THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Thyroxin-TSH_value is LOW AND Triiodothyronine-Thyroidstimulating is MEDIUM THEN 3",
+     "why": "",
+     "outcome": "accepted (+0.067 val BA)",
+     "accepted_rule": "IF Thyroxin-TSH_value is LOW AND Triiodothyronine-Thyroidstimulating is MEDIUM THEN 3"
+    },
+    {
+     "rule": "IF TSH_value is MEDIUM AND Thyroidstimulating is LOW THEN 3",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.011)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9555555555555556,
+   "n_rules": 3
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF TSH_value is LOW THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF T3resin/Thyroxin is HIGH AND Triiodothyronine-Thyroidstimulating is HIGH THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF T3resin is HIGH THEN 3",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.011)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9555555555555556,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroidstimulating is MEDIUM AND TSH_value is LOW THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF T3resin is HIGH AND Triiodothyronine is HIGH THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TSH_value/Triiodothyronine is LOW AND Triiodothyronine is LOW THEN 3",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.011)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9555555555555556,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF TSH_value is HIGH THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Thyroxin-TSH_value is LOW AND TSH_value is LOW THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Triiodothyronine is MEDIUM THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9555555555555556,
+   "n_rules": 3
+  },
+  {
+   "round": 8,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Triiodothyronine is MEDIUM THEN 1",
+     "why": "",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Thyroxin-TSH_value is LOW THEN 3",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.011)"
+    },
+    {
+     "rule": "IF Thyroxin is HIGH AND Triiodothyronine is LOW THEN 3",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.022)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9555555555555556,
+   "n_rules": 3
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 56,
+ "runtime_s": 6.361828088760376,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_random",
+ "llm_usage": null,
+ "llm_model": null,
+ "llm_settings": null,
+ "brief_unmatched": []
+}

@@ -1,0 +1,16 @@
+{
+  "name": "haberman",
+  "task": "Predict 5-year survival of patients who had surgery for breast cancer (University of Chicago Billings Hospital, 1958-1970).",
+  "features": {
+    "Age": "age of the patient at the operation (years)",
+    "Year": "year of the operation (19xx, e.g. 64 = 1964)",
+    "Positive": "number of positive axillary lymph nodes detected"
+  },
+  "classes": {
+    "positive": "died within 5 years of the operation",
+    "negative": "survived 5 years or longer"
+  },
+  "notes": [
+    "CHECK on Day 1: in your KEEL copy, 'positive' should be the minority class (81 of 306). If not, swap the two class descriptions."
+  ]
+}

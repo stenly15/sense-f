@@ -1,0 +1,201 @@
+{
+ "dataset": "iris",
+ "fold": 5,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "Iris-setosa",
+  "Iris-versicolor",
+  "Iris-virginica"
+ ],
+ "default_class": "Iris-setosa",
+ "n_train": 120,
+ "n_test": 30,
+ "test": {
+  "accuracy": 0.9333333333333333,
+  "balanced_accuracy": 0.9333333333333332,
+  "macro_f1": 0.9333333333333332
+ },
+ "train": {
+  "accuracy": 0.95,
+  "balanced_accuracy": 0.9500000000000001,
+  "macro_f1": 0.9492499034982694
+ },
+ "val_ba_final_loop": 1.0,
+ "else_rate_test": 0.3333333333333333,
+ "n_rules": 2,
+ "n_conditions": 2,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 2,
+  "conditions": [
+   {
+    "feature": "PetalLength",
+    "word": "MEDIUM",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.836,
+    "membership_others": 0.311
+   },
+   {
+    "feature": "PetalLength",
+    "word": "HIGH",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.532,
+    "membership_others": 0.066
+   }
+  ],
+  "partition_shift_mean": 0.17821811571467802,
+  "partition_shift_max": 0.17821811571467802,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "PetalLength",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "Iris-versicolor",
+   "cf": 0.9262789098861636,
+   "meta": {
+    "why": "Versicolor has mid-range petal lengths (around 3 to 5 cm), well above the setosa cluster.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "PetalLength",
+     "term": "HIGH"
+    }
+   ],
+   "class": "Iris-virginica",
+   "cf": 0.7342835897593845,
+   "meta": {
+    "why": "Virginica has the longest petals, so high petal length points to it rather than the default class.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF PetalLength is MEDIUM THEN Iris-versicolor (CF 0.93)   [PetalLength MEDIUM = from 1.5 to 4.9, peak at 4.6]",
+  "IF PetalLength is HIGH THEN Iris-virginica (CF 0.73)   [PetalLength HIGH = starts at 4.6, fully from 4.9]",
+  "ELSE Iris-setosa"
+ ],
+ "partitions": {
+  "PetalLength": {
+   "scaled": [
+    0.0847,
+    0.6102,
+    0.6602
+   ],
+   "original": [
+    1.4994606481498012,
+    4.600252735950463,
+    4.8952527359504625
+   ],
+   "terms": {
+    "LOW": "fully up to 1.5, gone by 4.6",
+    "MEDIUM": "from 1.5 to 4.9, peak at 4.6",
+    "HIGH": "starts at 4.6, fully from 4.9"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 1.0,
+   "fit_ba": 0.9333333333333332,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength is MEDIUM THEN Iris-versicolor",
+     "why": "Versicolor has mid-range petal lengths (around 3 to 5 cm), well above the setosa cluster.",
+     "outcome": "accepted (+0.333 val BA)",
+     "accepted_rule": "IF PetalLength is MEDIUM THEN Iris-versicolor"
+    },
+    {
+     "rule": "IF PetalLength is HIGH THEN Iris-virginica",
+     "why": "Virginica has the longest petals, so high petal length points to it rather than the default class.",
+     "outcome": "accepted (+0.333 val BA)",
+     "accepted_rule": "IF PetalLength is HIGH THEN Iris-virginica"
+    },
+    {
+     "rule": "IF PetalWidth is HIGH THEN Iris-virginica",
+     "why": "Virginica has the widest petals, and petal width separates it from setosa and versicolor.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 1.0,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "validation balanced accuracy is 1.0, so no new rule can pass the gate",
+ "fits": 6,
+ "runtime_s": 3.093109369277954,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm",
+ "llm_usage": {
+  "calls": 1,
+  "cached": 0,
+  "prompt_tokens": 2400,
+  "completion_tokens": 610,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

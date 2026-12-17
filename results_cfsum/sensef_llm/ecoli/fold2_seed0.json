@@ -1,0 +1,234 @@
+{
+ "dataset": "ecoli",
+ "fold": 2,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "cp",
+  "im",
+  "imS",
+  "imL",
+  "imU",
+  "om",
+  "omL",
+  "pp"
+ ],
+ "default_class": "cp",
+ "n_train": 269,
+ "n_test": 67,
+ "test": {
+  "accuracy": 0.43283582089552236,
+  "balanced_accuracy": 0.14285714285714285,
+  "macro_f1": 0.08630952380952381
+ },
+ "train": {
+  "accuracy": 0.42379182156133827,
+  "balanced_accuracy": 0.125,
+  "macro_f1": 0.07441253263707572
+ },
+ "val_ba_final_loop": 0.14285714285714285,
+ "else_rate_test": 1.0,
+ "n_rules": 0,
+ "n_conditions": 0,
+ "avg_conditions": 0.0,
+ "semantic": {
+  "direction_agreement": null,
+  "n_conditions_checked": 0,
+  "conditions": []
+ },
+ "rules": [],
+ "rules_text": [
+  "ELSE cp"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.14285714285714285,
+   "fit_ba": 0.125,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.14285714285714285,
+   "fit_ba": 0.125,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "val_ba": 0.14285714285714285,
+   "fit_ba": 0.125,
+   "n_rules": 0
+  },
+  {
+   "round": 3,
+   "val_ba": 0.14285714285714285,
+   "fit_ba": 0.125,
+   "n_rules": 0
+  },
+  {
+   "round": 4,
+   "val_ba": 0.14285714285714285,
+   "fit_ba": 0.125,
+   "n_rules": 0
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1 is HIGH THEN im",
+     "why": "High ALOM transmembrane scores indicate membrane-spanning segments, which characterize inner membrane proteins missed as cytoplasmic.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg is HIGH THEN imU",
+     "why": "High McGeoch signal-sequence scores mark uncleavable signal anchors, matching the missed imU points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Gvh is HIGH AND Mcg is MEDIUM THEN pp",
+     "why": "High Gvh cleavage-site scores with medium Mcg signal scores suggest a cleavable signal leading to periplasmic localization.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1 is HIGH AND Alm2 is HIGH THEN im",
+     "why": "Strong transmembrane scores in both ALOM predictions indicate inner membrane anchoring rather than cytoplasm.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg is HIGH AND Alm1 is MEDIUM THEN imU",
+     "why": "A high McGeoch signal score with moderate membrane-spanning region suggests an uncleavable signal anchor in the inner membrane.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Gvh is HIGH AND Mcg is MEDIUM THEN pp",
+     "why": "A high von Heijne cleavage score with a medium McGeoch score suggests a cleaved signal leading to periplasmic location.",
+     "outcome": "duplicate"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm2 is HIGH THEN im",
+     "why": "Membrane-spanning score after excluding signal regions is high for inner membrane proteins, which are missed as cp.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg is HIGH AND Alm1 is HIGH THEN imU",
+     "why": "High McGeoch signal score together with strong transmembrane prediction marks uncleavable signal-anchor inner membrane proteins.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Gvh is HIGH AND Alm1 is LOW THEN pp",
+     "why": "High von Heijne cleavage score with low membrane-spanning score suggests a cleaved periplasmic signal sequence.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1 is HIGH AND Alm2 is HIGH THEN im",
+     "why": "Strong membrane-spanning scores in both ALOM predictions indicate an inner membrane protein, which is the largest missed group.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Mcg is HIGH AND Gvh is HIGH THEN imU",
+     "why": "High McGeoch and von Heijne signal scores together point to an uncleavable signal sequence in the inner membrane.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Gvh is HIGH AND Alm1 is LOW THEN pp",
+     "why": "A strong Gvh signal score without membrane-spanning character suggests a cleavable signal that exports the protein to the periplasm.",
+     "outcome": "duplicate"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.14285714285714285,
+   "n_rules": 0
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 21,
+ "runtime_s": 8.406526565551758,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm",
+ "llm_usage": {
+  "calls": 4,
+  "cached": 0,
+  "prompt_tokens": 13884,
+  "completion_tokens": 1216,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

@@ -1,0 +1,515 @@
+{
+ "dataset": "wine",
+ "fold": 1,
+ "seed": 2,
+ "config": {
+  "mode": "crisp",
+  "proposer": "random",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "random",
+ "classes": [
+  "1",
+  "2",
+  "3"
+ ],
+ "default_class": "2",
+ "n_train": 142,
+ "n_test": 36,
+ "test": {
+  "accuracy": 0.7777777777777778,
+  "balanced_accuracy": 0.7809523809523808,
+  "macro_f1": 0.7726795621532463
+ },
+ "train": {
+  "accuracy": 0.9084507042253521,
+  "balanced_accuracy": 0.9185641408485754,
+  "macro_f1": 0.9111936268651551
+ },
+ "val_ba_final_loop": 0.9285714285714285,
+ "else_rate_test": 0.3333333333333333,
+ "n_rules": 3,
+ "n_conditions": 5,
+ "avg_conditions": 1.6666666666666667,
+ "semantic": {
+  "direction_agreement": 0.8,
+  "n_conditions_checked": 5,
+  "conditions": [
+   {
+    "feature": "flavanoids",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.823,
+    "membership_others": 0.177
+   },
+   {
+    "feature": "Proline",
+    "word": "LOW",
+    "class": 2,
+    "agrees": false,
+    "membership_class": 0.514,
+    "membership_others": 0.579
+   },
+   {
+    "feature": "TotalPhenols",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.545,
+    "membership_others": 0.181
+   },
+   {
+    "feature": "Alcohol-flavanoids",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.039,
+    "membership_others": 0.0
+   },
+   {
+    "feature": "flavanoids",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.141,
+    "membership_others": 0.001
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "flavanoids",
+     "op": "<",
+     "thr_scaled": 0.14137007120370798,
+     "thr_original": 1.0100941375055759
+    }
+   ],
+   "class": "3",
+   "cf": 1.0,
+   "meta": {
+    "proposer": "random"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Proline",
+     "op": "<",
+     "thr_scaled": 0.41900665109056895,
+     "thr_original": 865.4473248289777
+    },
+    {
+     "feature": "TotalPhenols",
+     "op": "<",
+     "thr_scaled": 0.21483789346202814,
+     "thr_original": 1.5965847542360208
+    }
+   ],
+   "class": "3",
+   "cf": 0.7419354838709679,
+   "meta": {
+    "proposer": "random"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Alcohol-flavanoids",
+     "op": ">",
+     "thr_scaled": 0.25114874390657654,
+     "thr_original": 9.827246884107424
+    },
+    {
+     "feature": "flavanoids",
+     "op": ">",
+     "thr_scaled": 0.40616829411303473,
+     "thr_original": 2.2652377140957847
+    }
+   ],
+   "class": "1",
+   "cf": 0.8018967334035827,
+   "meta": {
+    "proposer": "random"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF flavanoids < 1.01 THEN 3 (CF 1.00)",
+  "IF Proline < 865.4 AND TotalPhenols < 1.6 THEN 3 (CF 0.74)",
+  "IF Alcohol-flavanoids > 9.83 AND flavanoids > 2.27 THEN 1 (CF 0.80)",
+  "ELSE 2"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.6333333333333333,
+   "fit_ba": 0.6118493909191584,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.6333333333333333,
+   "fit_ba": 0.6118493909191584,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.6666666666666666,
+   "fit_ba": 0.6160022148394241,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.6666666666666666,
+   "fit_ba": 0.6160022148394241,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.6666666666666666,
+   "fit_ba": 0.6160022148394241,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.9285714285714285,
+   "fit_ba": 0.9207087486157253,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "val_ba": 0.9285714285714285,
+   "fit_ba": 0.9207087486157253,
+   "n_rules": 3
+  },
+  {
+   "round": 8,
+   "val_ba": 0.9285714285714285,
+   "fit_ba": 0.9207087486157253,
+   "n_rules": 3
+  },
+  {
+   "round": 9,
+   "val_ba": 0.9285714285714285,
+   "fit_ba": 0.9207087486157253,
+   "n_rules": 3
+  },
+  {
+   "round": 10,
+   "val_ba": 0.9285714285714285,
+   "fit_ba": 0.9207087486157253,
+   "n_rules": 3
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline > 1035 AND Alcohol < 13.9 THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Hue > 1.15 THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alcohol > 14.2 AND flavanoids < 1.32 THEN 3",
+     "why": "",
+     "outcome": "accepted (+0.300 val BA) [pruned]",
+     "accepted_rule": "IF flavanoids < 1.32 THEN 3"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.6333333333333333,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF OD280/OD315 > 2.15 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF NonflavanoidsPhenols < 0.33 THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF flavanoids < 2.03 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6333333333333333,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF TotalPhenols > 3.85 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Proline < 372 AND TotalPhenols < 2.05 THEN 3",
+     "why": "",
+     "outcome": "accepted (+0.033 val BA)",
+     "accepted_rule": "IF Proline < 372 AND TotalPhenols < 2.05 THEN 3"
+    },
+    {
+     "rule": "IF Alcohol < 13.3 AND Hue < 1.15 THEN 3",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.6666666666666666,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF TotalPhenols < 3 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF NonflavanoidsPhenols > 0.34 AND Hue < 1.04 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TotalPhenols < 2.8 THEN 1",
+     "why": "",
+     "outcome": "duplicate"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6666666666666666,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF ColorIntensity > 10.3 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alcohol-OD280/OD315 < 8.23 AND Hue < 1.23 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alcohol-flavanoids < 10.7 AND OD280/OD315 > 2.81 THEN 2",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.024)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6666666666666666,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alcohol-flavanoids < 11.4 THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alcohol-flavanoids > 11.4 AND flavanoids > 1.25 THEN 1",
+     "why": "",
+     "outcome": "accepted (+0.262 val BA)",
+     "accepted_rule": "IF Alcohol-flavanoids > 11.4 AND flavanoids > 1.25 THEN 1"
+    },
+    {
+     "rule": "IF Alcohol-flavanoids < 11.2 AND AlcalinityOfAsh < 14.6 THEN 1",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9285714285714285,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF OD280/OD315 > 3.12 AND Hue < 0.75 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF AlcalinityOfAsh > 17 THEN 2",
+     "why": "",
+     "outcome": "rejected: covers almost no points after fitting"
+    },
+    {
+     "rule": "IF ColorIntensity < 3.8 AND Hue < 0.89 THEN 2",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.004)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9285714285714285,
+   "n_rules": 3
+  },
+  {
+   "round": 8,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alcohol > 13.7 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF ColorIntensity-AlcalinityOfAsh < -14.1 AND Alcohol-NonflavanoidsPhenols < 13.2 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ash > 2.26 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9285714285714285,
+   "n_rules": 3
+  },
+  {
+   "round": 9,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Ash < 2.12 AND Hue/Alcohol < 0.0649 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF ColorIntensity > 9.4 AND Magnesium < 101 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Hue > 0.89 AND AlcalinityOfAsh > 14.6 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9285714285714285,
+   "n_rules": 3
+  },
+  {
+   "round": 10,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF OD280/OD315 < 1.56 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Magnesium > 104 THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF ColorIntensity-AlcalinityOfAsh < -18.2 THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9285714285714285,
+   "n_rules": 3
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 62,
+ "runtime_s": 2.6416072845458984,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "crisp_random",
+ "llm_usage": null,
+ "llm_model": null,
+ "llm_settings": null,
+ "brief_unmatched": []
+}

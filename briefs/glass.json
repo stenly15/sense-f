@@ -1,0 +1,23 @@
+{
+  "name": "glass",
+  "task": "Identify the type of a glass fragment (forensic data) from its refractive index and chemical composition.",
+  "features": {
+    "RI": "refractive index",
+    "Na": "sodium (weight % of oxide)",
+    "Mg": "magnesium (weight % of oxide)",
+    "Al": "aluminium (weight % of oxide)",
+    "Si": "silicon (weight % of oxide)",
+    "K": "potassium (weight % of oxide)",
+    "Ca": "calcium (weight % of oxide)",
+    "Ba": "barium (weight % of oxide)",
+    "Fe": "iron (weight % of oxide)"
+  },
+  "classes": {
+    "1": "building windows, float processed",
+    "2": "building windows, non-float processed",
+    "3": "vehicle windows, float processed",
+    "5": "containers",
+    "6": "tableware",
+    "7": "headlamps"
+  }
+}

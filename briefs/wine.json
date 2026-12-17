@@ -1,0 +1,58 @@
+{
+  "name": "wine",
+  "task": "Identify which of three grape cultivars a wine comes from, using a chemical analysis of wines grown in the same region of Italy.",
+  "features": {
+    "Alcohol": "alcohol content (% vol)",
+    "MalicAcid": {
+      "desc": "malic acid (g/L)",
+      "aliases": [
+        "malic_acid"
+      ]
+    },
+    "Ash": "ash (g/L)",
+    "AlcalinityOfAsh": {
+      "desc": "alcalinity of ash",
+      "aliases": [
+        "alcalinity_of_ash"
+      ]
+    },
+    "Magnesium": "magnesium (mg/L)",
+    "TotalPhenols": {
+      "desc": "total phenols",
+      "aliases": [
+        "total_phenols"
+      ]
+    },
+    "Flavanoids": "flavanoids",
+    "NonflavanoidsPhenols": {
+      "desc": "nonflavanoid phenols",
+      "aliases": [
+        "nonflavanoid_phenols",
+        "NonflavanoidPhenols"
+      ]
+    },
+    "Proanthocyanins": "proanthocyanins",
+    "ColorIntensity": {
+      "desc": "colour intensity",
+      "aliases": [
+        "color_intensity"
+      ]
+    },
+    "Hue": "hue",
+    "OD280/OD315": {
+      "desc": "OD280/OD315 of diluted wines (protein content indicator)",
+      "aliases": [
+        "od280/od315_of_diluted_wines"
+      ]
+    },
+    "Proline": "proline (mg/L)"
+  },
+  "classes": {
+    "1": "cultivar 1",
+    "2": "cultivar 2",
+    "3": "cultivar 3",
+    "class_0": "cultivar 1",
+    "class_1": "cultivar 2",
+    "class_2": "cultivar 3"
+  }
+}

@@ -1,0 +1,523 @@
+{
+ "dataset": "newthyroid",
+ "fold": 4,
+ "seed": 0,
+ "config": {
+  "mode": "crisp",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "3",
+  "2",
+  "1"
+ ],
+ "default_class": "1",
+ "n_train": 172,
+ "n_test": 43,
+ "test": {
+  "accuracy": 0.9302325581395349,
+  "balanced_accuracy": 0.9666666666666667,
+  "macro_f1": 0.915148448043185
+ },
+ "train": {
+  "accuracy": 0.9069767441860465,
+  "balanced_accuracy": 0.9444444444444445,
+  "macro_f1": 0.8862221765544525
+ },
+ "val_ba_final_loop": 0.9555555555555556,
+ "else_rate_test": 0.627906976744186,
+ "n_rules": 2,
+ "n_conditions": 2,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 2,
+  "conditions": [
+   {
+    "feature": "TSH_value-Thyroxin",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.821,
+    "membership_others": 0.457
+   },
+   {
+    "feature": "Thyroxin-TSH_value",
+    "word": "LOW",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.193,
+    "membership_others": 0.0
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "TSH_value-Thyroxin",
+     "op": "<",
+     "thr_scaled": 0.18385688975852468,
+     "thr_original": -10.519295986781875
+    }
+   ],
+   "class": "2",
+   "cf": 0.8604651162790699,
+   "meta": {
+    "why": "Hyperthyroid points that were predicted normal have TSH_value far below Thyroxin, so this composite separates them from normal points.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Thyroxin-TSH_value",
+     "op": "<",
+     "thr_scaled": 0.6880070642348372,
+     "thr_original": 1.6301140671633547
+    }
+   ],
+   "class": "3",
+   "cf": 0.9008264462809917,
+   "meta": {
+    "why": "Low thyroxin combined with a large TSH response gives a composite that separates class 3 from the normal points misclassified as 3.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF TSH_value-Thyroxin < -10.5 THEN 2 (CF 0.86)",
+  "IF Thyroxin-TSH_value < 1.63 THEN 3 (CF 0.90)",
+  "ELSE 1"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.8746031746031746,
+   "fit_ba": 0.8804232804232804,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "val_ba": 0.8746031746031746,
+   "fit_ba": 0.8804232804232804,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9111111111111111,
+   "fit_ba": 0.888888888888889,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9111111111111111,
+   "fit_ba": 0.888888888888889,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9222222222222222,
+   "fit_ba": 0.937037037037037,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.9222222222222222,
+   "fit_ba": 0.937037037037037,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "val_ba": 0.9555555555555556,
+   "fit_ba": 0.9592592592592593,
+   "n_rules": 2
+  },
+  {
+   "round": 8,
+   "val_ba": 0.9555555555555556,
+   "fit_ba": 0.9592592592592593,
+   "n_rules": 2
+  },
+  {
+   "round": 9,
+   "val_ba": 0.9555555555555556,
+   "fit_ba": 0.9592592592592593,
+   "n_rules": 2
+  },
+  {
+   "round": 10,
+   "val_ba": 0.9555555555555556,
+   "fit_ba": 0.9592592592592593,
+   "n_rules": 2
+  },
+  {
+   "round": 11,
+   "val_ba": 0.9555555555555556,
+   "fit_ba": 0.9592592592592593,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroidstimulating > 6 THEN 3",
+     "why": "Hypothyroid patients usually have a high basal TSH, and the missed class-3 points have a median of 10.2 versus 1.3 for normal.",
+     "outcome": "accepted (+0.278 val BA)",
+     "accepted_rule": "IF Thyroidstimulating > 6 THEN 3"
+    },
+    {
+     "rule": "IF Thyroxin > 12 THEN 2",
+     "why": "Hyperthyroid patients have markedly higher total thyroxin than normal patients, and the missed class-2 points have a median of 16.5.",
+     "outcome": "accepted (+0.263 val BA)",
+     "accepted_rule": "IF Thyroxin > 12 THEN 2"
+    },
+    {
+     "rule": "IF Thyroxin < 5 THEN 3",
+     "why": "Low serum thyroxin is characteristic of hypothyroidism, and 72% of the missed class-3 points fall in the low range.",
+     "outcome": "rejected: no validation gain (-0.033)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 0.8746031746031746,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroxin > 12 AND TSH_value > 1 THEN 1",
+     "why": "High thyroxin with a positive TSH response is inconsistent with hyperthyroidism, so these misfired class-1 points should stay normal.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TSH_value > 5 AND Thyroxin < 8 THEN 3",
+     "why": "A large TRH-induced TSH rise with low total thyroxin points to hypothyroidism, which the missed class-3 points show.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF TSH_value < 0 AND T3resin < 100 THEN 2",
+     "why": "A blunted TSH response with low T3-resin uptake matches the suppressed-TSH pattern of hyperthyroidism in the missed class-2 point.",
+     "outcome": "rejected: no validation gain (-0.011)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.8746031746031746,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF TSH_value-Thyroxin < -10 THEN 2",
+     "why": "Hyperthyroid points that were predicted normal have TSH_value far below Thyroxin, so this composite separates them from normal points.",
+     "outcome": "accepted (+0.037 val BA)",
+     "accepted_rule": "IF TSH_value-Thyroxin < -10 THEN 2"
+    },
+    {
+     "rule": "IF TSH_value/Triiodothyronine > 3 THEN 3",
+     "why": "Hypothyroid missed points have a much higher TSH_value-to-T3 ratio than normal points, so this composite should catch them.",
+     "outcome": "rejected: no validation gain (-0.048)"
+    },
+    {
+     "rule": "IF Triiodothyronine-Thyroidstimulating > 1.5 THEN 2",
+     "why": "Hyperthyroid points have high T3 relative to TSH, while the normal points wrongly predicted as hyperthyroid have a much smaller difference.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF Thyroxin > 12.5 THEN 2"
+   ],
+   "val_ba": 0.9111111111111111,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF TSH_value > 4 AND Thyroxin < 6 THEN 3",
+     "why": "Hypothyroid patients with low thyroxin show a large TSH response to TRH, a pattern the current rule base misses.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Triiodothyronine > 2.5 AND Thyroidstimulating < 1 THEN 2",
+     "why": "Hyperthyroid cases have high triiodothyronine with suppressed basal TSH, which separates them from normal points that R2 wrongly captures.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF Thyroidstimulating > 2.5 AND Thyroxin < 8 THEN 3",
+     "why": "Elevated basal TSH together with low total thyroxin points to hypothyroidism among the class 3 points predicted as normal.",
+     "outcome": "rejected: no validation gain (-0.022)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9111111111111111,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroidstimulating/Triiodothyronine > 0.5 THEN 2",
+     "why": "Missed class-1 points have a much higher TSH-to-T3 ratio (median 0.87) than correctly predicted class-2 points (median 0.19), so a high ratio should not signal hyperthyroid.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Thyroxin < 5 AND TSH_value > 2 THEN 3",
+     "why": "Missed hypothyroid points have low total thyroxin (median 4.7) with an elevated TSH response, which the current rules miss.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Thyroxin/Thyroidstimulating < 5 THEN 3",
+     "why": "Hypothyroid points show low thyroxin relative to basal TSH, while normal points usually have a much larger ratio.",
+     "outcome": "accepted (+0.011 val BA)",
+     "accepted_rule": "IF Thyroxin/Thyroidstimulating < 5 THEN 3"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF Thyroidstimulating > 16.5 THEN 3"
+   ],
+   "val_ba": 0.9222222222222222,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroxin < 4 THEN 3",
+     "why": "Very low total thyroxin is a hypothyroid signature, and the missed normal points have thyroxin well above this level.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Triiodothyronine > 3.5 THEN 2",
+     "why": "Hyperthyroid points have high total T3, whereas the normal points wrongly predicted as 2 have T3 around 1.6.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF TSH_value > 10 THEN 3",
+     "why": "Hypothyroid points show a large TSH response to TRH, while the normal false alarms of R2 have low TSH_value (median about 2.9).",
+     "outcome": "rejected: no validation gain (-0.033)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9222222222222222,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroidstimulating > 10 THEN 3",
+     "why": "Very high basal TSH is a hallmark of hypothyroidism and separates the true class-3 points from the normal points R2 wrongly captures.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Thyroidstimulating/Thyroxin < 0.08 THEN 2",
+     "why": "A low TSH-to-thyroxin ratio matches hyperthyroid points and excludes the normal points that were wrongly predicted as hyperthyroid.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Thyroxin-TSH_value < -3 THEN 3",
+     "why": "Low thyroxin combined with a large TSH response gives a composite that separates class 3 from the normal points misclassified as 3.",
+     "outcome": "accepted (+0.022 val BA)",
+     "accepted_rule": "IF Thyroxin-TSH_value < -3 THEN 3"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF Thyroxin/Thyroidstimulating < 2.91 THEN 3"
+   ],
+   "val_ba": 0.9555555555555556,
+   "n_rules": 2
+  },
+  {
+   "round": 8,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Triiodothyronine > 2.8 THEN 2",
+     "why": "Hyperthyroid points have high triiodothyronine, while the missed normal points sit lower (median 1.6).",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Thyroidstimulating < 2 AND Thyroxin > 7 THEN 1",
+     "why": "Normal points misclassified as hypothyroid have normal TSH with thyroxin above the hypothyroid range, which this rule keeps out of class 3.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Triiodothyronine < 1 AND Thyroxin < 6 THEN 3",
+     "why": "Hypothyroid points that R2 misses have very low triiodothyronine and low thyroxin together.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9555555555555556,
+   "n_rules": 2
+  },
+  {
+   "round": 9,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroidstimulating/Triiodothyronine < 0.5 THEN 2",
+     "why": "Hyperthyroid points have low TSH relative to T3, and the missed class-1 points that were predicted as 2 have a much higher ratio, so a lower ratio separates them.",
+     "outcome": "rejected: covers almost no points after fitting"
+    },
+    {
+     "rule": "IF Thyroidstimulating/TSH_value > 0.2 THEN 3",
+     "why": "Hypothyroid points have a high basal TSH relative to the TRH-induced TSH change, while the normal points wrongly predicted as 3 have a low ratio.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Triiodothyronine < 0.8 THEN 3",
+     "why": "Hypothyroid points have very low total T3, and the class-1 points that were predicted as 1 but are actually 3 sit near this low T3 range.",
+     "outcome": "rejected: no validation gain (-0.011)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9555555555555556,
+   "n_rules": 2
+  },
+  {
+   "round": 10,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroidstimulating/Thyroxin > 0.1 THEN 1",
+     "why": "Class-1 points that were wrongly predicted as hyperthyroid have a higher TSH-to-thyroxin ratio than correctly predicted hyperthyroid points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Triiodothyronine < 0.9 AND Thyroxin < 8 THEN 3",
+     "why": "Hypothyroid points missed as normal have very low triiodothyronine and thyroxin, which this pair of conditions captures while avoiding the rejected Thyroxin-only form.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Thyroxin-TSH_value < 0.456 AND Thyroidstimulating > 3 THEN 3",
+     "why": "Normal points wrongly caught by the hypothyroid rule have low basal TSH, so requiring a raised basal TSH removes them.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9555555555555556,
+   "n_rules": 2
+  },
+  {
+   "round": 11,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Triiodothyronine > 2.5 AND Thyroidstimulating < 1 THEN 2",
+     "why": "High T3 with suppressed basal TSH points to hyperthyroidism and separates the correct class-2 points from the normal-class false positives, which have low T3 and higher TSH.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Thyroxin < 4 AND Triiodothyronine < 1.2 THEN 3",
+     "why": "Very low total thyroxin combined with low T3 characterises hypothyroid cases that the current rules miss, such as the case with thyroxin 3.5 and T3 0.6.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Thyroidstimulating > 8 AND Triiodothyronine < 2.5 THEN 3",
+     "why": "Markedly elevated basal TSH with modest T3 is a hypothyroid signature, and the extra T3 condition excludes normal points with high T3.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9555555555555556,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 46,
+ "runtime_s": 65.24339127540588,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "crisp_llm",
+ "llm_usage": {
+  "calls": 11,
+  "cached": 0,
+  "prompt_tokens": 34235,
+  "completion_tokens": 14051,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

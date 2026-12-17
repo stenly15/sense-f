@@ -1,0 +1,856 @@
+{
+ "dataset": "ecoli",
+ "fold": 3,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": true,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "cp",
+  "im",
+  "imS",
+  "imL",
+  "imU",
+  "om",
+  "omL",
+  "pp"
+ ],
+ "default_class": "cp",
+ "n_train": 269,
+ "n_test": 67,
+ "test": {
+  "accuracy": 0.7014925373134329,
+  "balanced_accuracy": 0.44931972789115654,
+  "macro_f1": 0.45914608865313095
+ },
+ "train": {
+  "accuracy": 0.7695167286245354,
+  "balanced_accuracy": 0.4499075309240844,
+  "macro_f1": 0.46092861873403546
+ },
+ "val_ba_final_loop": 0.5341444270015698,
+ "else_rate_test": 0.6268656716417911,
+ "n_rules": 5,
+ "n_conditions": 9,
+ "avg_conditions": 1.8,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 9,
+  "conditions": [
+   {
+    "feature": "Mcg",
+    "word": "HIGH",
+    "class": 4,
+    "agrees": true,
+    "membership_class": 0.638,
+    "membership_others": 0.205
+   },
+   {
+    "feature": "Alm1",
+    "word": "HIGH",
+    "class": 4,
+    "agrees": true,
+    "membership_class": 0.576,
+    "membership_others": 0.186
+   },
+   {
+    "feature": "Aac",
+    "word": "HIGH",
+    "class": 5,
+    "agrees": true,
+    "membership_class": 0.657,
+    "membership_others": 0.146
+   },
+   {
+    "feature": "Alm1",
+    "word": "HIGH",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.541,
+    "membership_others": 0.028
+   },
+   {
+    "feature": "Mcg",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.221,
+    "membership_others": 0.063
+   },
+   {
+    "feature": "Alm2",
+    "word": "HIGH",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.44,
+    "membership_others": 0.031
+   },
+   {
+    "feature": "Mcg",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.208,
+    "membership_others": 0.08
+   },
+   {
+    "feature": "Gvh",
+    "word": "HIGH",
+    "class": 7,
+    "agrees": true,
+    "membership_class": 0.525,
+    "membership_others": 0.084
+   },
+   {
+    "feature": "Aac",
+    "word": "LOW",
+    "class": 7,
+    "agrees": true,
+    "membership_class": 0.268,
+    "membership_others": 0.017
+   }
+  ],
+  "partition_shift_mean": 0.24654654885431415,
+  "partition_shift_max": 0.36302605954126643,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Mcg",
+     "term": "HIGH"
+    },
+    {
+     "feature": "Alm1",
+     "term": "HIGH"
+    }
+   ],
+   "class": "imU",
+   "cf": 0.5609263764878747,
+   "meta": {
+    "why": "Missed class_5 points have very high x1 and x6 values, where class_1 points almost never reach HIGH x6.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Aac",
+     "term": "HIGH"
+    }
+   ],
+   "class": "om",
+   "cf": 0.5228237472690014,
+   "meta": {
+    "why": "Missed class_6 points cluster at HIGH x5 (58%) and MEDIUM x1 (81%), which class_1 points rarely share.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Alm1",
+     "term": "HIGH"
+    },
+    {
+     "feature": "Mcg",
+     "term": "LOW"
+    }
+   ],
+   "class": "im",
+   "cf": 0.5670308132493661,
+   "meta": {
+    "why": "Most missed class_2 points have HIGH x6, and class_1 almost never has HIGH x6, so adding LOW x1 should separate class_2 from the class_1 points it is confused with.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Alm2",
+     "term": "HIGH"
+    },
+    {
+     "feature": "Mcg",
+     "term": "LOW"
+    }
+   ],
+   "class": "im",
+   "cf": 0.53593574310977,
+   "meta": {
+    "why": "Missed class_2 points have high x7, and pairing it with low x1 should separate them from class_1, which has low x7 and low x1 mainly among its own points.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Gvh",
+     "term": "HIGH"
+    },
+    {
+     "feature": "Aac",
+     "term": "LOW"
+    }
+   ],
+   "class": "pp",
+   "cf": 0.5987022819441202,
+   "meta": {
+    "why": "Missed class_8 points have high x2, and the low-x5 examples separate them from the class_1 points that share high x2.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Mcg is HIGH AND Alm1 is HIGH THEN imU (CF 0.56)   [Mcg HIGH = starts at 63.2, fully from 69.6; Alm1 HIGH = starts at 60.9, fully from 65.6]",
+  "IF Aac is HIGH THEN om (CF 0.52)   [Aac HIGH = starts at 64.8, fully from 68.9]",
+  "IF Alm1 is HIGH AND Mcg is LOW THEN im (CF 0.57)   [Alm1 HIGH = starts at 60.9, fully from 65.6; Mcg LOW = fully up to 58.8, gone by 63.2]",
+  "IF Alm2 is HIGH AND Mcg is LOW THEN im (CF 0.54)   [Alm2 HIGH = starts at 55.3, fully from 70.6; Mcg LOW = fully up to 58.8, gone by 63.2]",
+  "IF Gvh is HIGH AND Aac is LOW THEN pp (CF 0.60)   [Gvh HIGH = starts at 58, fully from 62.3; Aac LOW = fully up to 49.6, gone by 64.8]",
+  "ELSE cp"
+ ],
+ "partitions": {
+  "Mcg": {
+   "scaled": [
+    0.6604,
+    0.7104,
+    0.7816
+   ],
+   "original": [
+    58.772335782425586,
+    63.22233578242559,
+    69.56671366733303
+   ],
+   "terms": {
+    "LOW": "fully up to 58.8, gone by 63.2",
+    "MEDIUM": "from 58.8 to 69.6, peak at 63.2",
+    "HIGH": "starts at 63.2, fully from 69.6"
+   }
+  },
+  "Alm1": {
+   "scaled": [
+    0.0185,
+    0.6444,
+    0.6944
+   ],
+   "original": [
+    2.7232397101036057,
+    60.93138589734634,
+    65.58138589734634
+   ],
+   "terms": {
+    "LOW": "fully up to 2.72, gone by 60.9",
+    "MEDIUM": "from 2.72 to 65.6, peak at 60.9",
+    "HIGH": "starts at 60.9, fully from 65.6"
+   }
+  },
+  "Aac": {
+   "scaled": [
+    0.5619,
+    0.7444,
+    0.7944
+   ],
+   "original": [
+    49.63416451149863,
+    64.78550373446731,
+    68.93550373446732
+   ],
+   "terms": {
+    "LOW": "fully up to 49.6, gone by 64.8",
+    "MEDIUM": "from 49.6 to 68.9, peak at 64.8",
+    "HIGH": "starts at 64.8, fully from 68.9"
+   }
+  },
+  "Alm2": {
+   "scaled": [
+    0.0704,
+    0.5546,
+    0.7099
+   ],
+   "original": [
+    7.900091797056516,
+    55.34857519019287,
+    70.56705167968191
+   ],
+   "terms": {
+    "LOW": "fully up to 7.9, gone by 55.3",
+    "MEDIUM": "from 7.9 to 70.6, peak at 55.3",
+    "HIGH": "starts at 55.3, fully from 70.6"
+   }
+  },
+  "Gvh": {
+   "scaled": [
+    0.2636,
+    0.6552,
+    0.7052
+   ],
+   "original": [
+    23.93447608493098,
+    57.999717156266314,
+    62.34971715626632
+   ],
+   "terms": {
+    "LOW": "fully up to 23.9, gone by 58",
+    "MEDIUM": "from 23.9 to 62.3, peak at 58",
+    "HIGH": "starts at 58, fully from 62.3"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.14285714285714285,
+   "fit_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.14285714285714285,
+   "fit_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "val_ba": 0.20238095238095238,
+   "fit_ba": 0.22321428571428573,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.3401360544217687,
+   "fit_ba": 0.3124622470552703,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.3401360544217687,
+   "fit_ba": 0.3124622470552703,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.3401360544217687,
+   "fit_ba": 0.3124622470552703,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.45185766614338047,
+   "fit_ba": 0.3822508767928796,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "val_ba": 0.45185766614338047,
+   "fit_ba": 0.3822508767928796,
+   "n_rules": 3
+  },
+  {
+   "round": 8,
+   "val_ba": 0.45185766614338047,
+   "fit_ba": 0.3822508767928796,
+   "n_rules": 3
+  },
+  {
+   "round": 9,
+   "val_ba": 0.45185766614338047,
+   "fit_ba": 0.3822508767928796,
+   "n_rules": 3
+  },
+  {
+   "round": 10,
+   "val_ba": 0.4619309262166405,
+   "fit_ba": 0.39682813626809826,
+   "n_rules": 4
+  },
+  {
+   "round": 11,
+   "val_ba": 0.5341444270015698,
+   "fit_ba": 0.5090286552555181,
+   "n_rules": 5
+  },
+  {
+   "round": 12,
+   "val_ba": 0.5341444270015698,
+   "fit_ba": 0.5090286552555181,
+   "n_rules": 5
+  },
+  {
+   "round": 13,
+   "val_ba": 0.5341444270015698,
+   "fit_ba": 0.5090286552555181,
+   "n_rules": 5
+  },
+  {
+   "round": 14,
+   "val_ba": 0.5341444270015698,
+   "fit_ba": 0.5090286552555181,
+   "n_rules": 5
+  },
+  {
+   "round": 15,
+   "val_ba": 0.5341444270015698,
+   "fit_ba": 0.5090286552555181,
+   "n_rules": 5
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mcg is HIGH THEN imU",
+     "why": "Class_5 points are mostly HIGH on x1 (65%) and rarely LOW, separating them from class_1.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1 is HIGH AND Alm2 is HIGH THEN im",
+     "why": "Missed class_2 points cluster at HIGH x6 and HIGH x7, where class_1 almost never appears.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Gvh is HIGH AND Mcg is HIGH THEN pp",
+     "why": "Missed class_8 points are predominantly HIGH on both x2 and x1, which class_1 rarely shows.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1 is HIGH AND Alm2 is MEDIUM THEN im",
+     "why": "Missed class_2 points have high x6 and x7 values, so this targets their combined elevated profile without the rejected HIGH-HIGH pairing.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg is HIGH AND Alm1 is MEDIUM THEN pp",
+     "why": "Missed class_8 points cluster at high x1 with medium x6, distinguishing them from class_1 points that have low-to-medium x1 and x6.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg is HIGH AND Alm1 is HIGH THEN imU",
+     "why": "Missed class_5 points have very high x1 and x6 values, where class_1 points almost never reach HIGH x6.",
+     "outcome": "accepted (+0.060 val BA)",
+     "accepted_rule": "IF Mcg is HIGH AND Alm1 is HIGH THEN imU"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.20238095238095238,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1 is HIGH THEN im",
+     "why": "Missed class_2 points are mostly HIGH on x6 (84%), while correctly predicted class_1 points are never HIGH there.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Gvh is HIGH THEN pp",
+     "why": "Missed class_8 points are mostly HIGH on x2 (56%), while correctly predicted class_1 points are rarely HIGH (6%).",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Aac is HIGH AND Mcg is MEDIUM THEN om",
+     "why": "Missed class_6 points cluster at HIGH x5 (58%) and MEDIUM x1 (81%), which class_1 points rarely share.",
+     "outcome": "accepted (+0.138 val BA) [pruned]",
+     "accepted_rule": "IF Aac is HIGH THEN om"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.3401360544217687,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Gvh is HIGH AND Alm1 is LOW THEN pp",
+     "why": "Missed class_8 points are mostly HIGH on x2, and class_1 points are almost never HIGH on x2, so pairing with LOW x6 should separate them.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm2 is HIGH AND Gvh is MEDIUM THEN im",
+     "why": "Missed class_2 points tend to have HIGH x7 and MEDIUM x2, while correctly predicted class_1 points rarely have HIGH x7.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg is MEDIUM AND Alm1 is HIGH THEN imU",
+     "why": "Missed class_5 points lie mostly at MEDIUM x1 and HIGH x6, a combination class_1 points do not show.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.3401360544217687,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1 is HIGH AND Aac is MEDIUM THEN im",
+     "why": "Missed class_2 points are mostly HIGH on x6 and MEDIUM on x5, which separates them from correctly predicted class_1 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg is MEDIUM AND Gvh is HIGH THEN pp",
+     "why": "Missed class_8 points tend to be MEDIUM on x1 and HIGH on x2, unlike the class_1 points that were correctly predicted.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1 is HIGH AND Alm2 is HIGH THEN imU",
+     "why": "Missed class_5 points are HIGH on both x6 and x7, while correctly predicted class_1 points are almost never HIGH on either.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.3401360544217687,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Gvh is HIGH AND Alm1 is MEDIUM THEN pp",
+     "why": "Missed class_8 points lean toward HIGH x2 and MEDIUM x6, a combination that correct class_1 points rarely show.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg is MEDIUM AND Alm2 is HIGH THEN imU",
+     "why": "Missed class_5 points have MEDIUM x1 and often HIGH x7, while class_1 points almost never have HIGH x7.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1 is HIGH AND Mcg is LOW THEN im",
+     "why": "Most missed class_2 points have HIGH x6, and class_1 almost never has HIGH x6, so adding LOW x1 should separate class_2 from the class_1 points it is confused with.",
+     "outcome": "accepted (+0.112 val BA)",
+     "accepted_rule": "IF Alm1 is HIGH AND Mcg is LOW THEN im"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.45185766614338047,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Gvh is HIGH AND Mcg is HIGH THEN pp",
+     "why": "Missed class_8 points have high x1 and high x2 together, a pattern the current rules do not capture.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Alm2 is HIGH AND Aac is MEDIUM THEN im",
+     "why": "Missed class_2 points have high x7 with medium x5, which class_1 points rarely show.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1 is HIGH AND Gvh is MEDIUM THEN imU",
+     "why": "Missed class_5 points have high x6 with medium x2, distinguishing them from class_1 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.45185766614338047,
+   "n_rules": 3
+  },
+  {
+   "round": 8,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Gvh is HIGH THEN pp",
+     "why": "Missed class_8 points are mostly HIGH on x2, while correctly predicted class_1 points are almost never HIGH on x2.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Alm2 is HIGH THEN im",
+     "why": "Missed class_2 points are often HIGH on x7, which class_1 points almost never reach.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1 is HIGH AND Alm2 is MEDIUM THEN imU",
+     "why": "Missed class_5 points are often HIGH on x6 with mid-range x7, a combination that class_1 points rarely show.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.45185766614338047,
+   "n_rules": 3
+  },
+  {
+   "round": 9,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mcg is MEDIUM AND Gvh is HIGH THEN pp",
+     "why": "Missed class_8 points are mostly MEDIUM on x1 and HIGH on x2, a combination the current rules never target.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Mcg is MEDIUM AND Alm1 is HIGH THEN imU",
+     "why": "Missed class_5 points are mostly MEDIUM on x1 and HIGH on x6, which separates them from class_1 better than either condition alone.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Alm2 is HIGH AND Mcg is MEDIUM THEN im",
+     "why": "Missed class_2 points have HIGH x7 and MEDIUM x1, while correct class_1 points rarely have HIGH x7.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.45185766614338047,
+   "n_rules": 3
+  },
+  {
+   "round": 10,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Gvh is HIGH AND Alm1 is MEDIUM THEN pp",
+     "why": "Missed class_8 points have high x2 and mid-range x6, and this pairing has not been tried before.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Mcg is MEDIUM AND Alm2 is HIGH THEN imU",
+     "why": "Missed class_5 points cluster at medium x1 with high x7, a combination not yet covered by a rule.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Alm2 is HIGH AND Mcg is LOW THEN im",
+     "why": "Missed class_2 points have high x7, and pairing it with low x1 should separate them from class_1, which has low x7 and low x1 mainly among its own points.",
+     "outcome": "accepted (+0.010 val BA)",
+     "accepted_rule": "IF Alm2 is HIGH AND Mcg is LOW THEN im"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.4619309262166405,
+   "n_rules": 4
+  },
+  {
+   "round": 11,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1 is HIGH AND Mcg is MEDIUM THEN im",
+     "why": "Missed class_2 points are mostly HIGH on x6 and MEDIUM on x1, which the current LOW-x1 rule does not capture.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm2 is HIGH AND Gvh is MEDIUM THEN imU",
+     "why": "Missed class_5 points are HIGH on x7 with mid-range x2, a combination that class_1 points rarely show.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Gvh is HIGH AND Aac is LOW THEN pp",
+     "why": "Missed class_8 points have high x2, and the low-x5 examples separate them from the class_1 points that share high x2.",
+     "outcome": "accepted (+0.072 val BA)",
+     "accepted_rule": "IF Gvh is HIGH AND Aac is LOW THEN pp"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.5341444270015698,
+   "n_rules": 5
+  },
+  {
+   "round": 12,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1 is MEDIUM AND Mcg is MEDIUM THEN pp",
+     "why": "Missed class_8 points sit in the MEDIUM range on both x1 and x6, a combination no current rule covers.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm2-Aac is HIGH THEN imU",
+     "why": "The composite x7-x5 separates missed class_5 points from class_1 better than either feature alone.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1 is HIGH AND Aac is LOW THEN im",
+     "why": "Missed class_2 points have high x6 and mostly LOW x5, which class_1 points rarely share.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.5341444270015698,
+   "n_rules": 5
+  },
+  {
+   "round": 13,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mcg is MEDIUM AND Alm1 is HIGH THEN imU",
+     "why": "Missed class_5 points are mostly MEDIUM on x1 and HIGH on x6, a combination not yet covered by a rule.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Alm2 is HIGH AND Aac is LOW THEN im",
+     "why": "Missed class_2 points are mostly HIGH on x7 and LOW on x5, which together separate them from class_1.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1 is MEDIUM AND Gvh is MEDIUM THEN pp",
+     "why": "Missed class_8 points sit at MEDIUM on both x6 and x2, a pairing no current rule uses.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.5341444270015698,
+   "n_rules": 5
+  },
+  {
+   "round": 14,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mcg is MEDIUM AND Alm2 is HIGH THEN imU",
+     "why": "Missed class_5 points cluster at x1 MEDIUM with x7 HIGH, while correctly predicted class_1 points rarely have x7 HIGH.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Alm1-Alm2 is HIGH AND Mcg is MEDIUM THEN pp",
+     "why": "The composite x6-x7 separates the missed class_8 points well, and they sit at x1 MEDIUM where class_1 is almost absent.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm2 is HIGH AND Mcg is MEDIUM THEN im",
+     "why": "Missed class_2 points have x7 HIGH and x1 MEDIUM, a combination class_1 almost never shows.",
+     "outcome": "duplicate"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.5341444270015698,
+   "n_rules": 5
+  },
+  {
+   "round": 15,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm2-Aac is HIGH AND Mcg is MEDIUM THEN imU",
+     "why": "Missed class_5 points have high x7-x5 and medium x1, and this pairing avoids the already-rejected single-condition version.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1 is HIGH AND Alm2 is HIGH THEN im",
+     "why": "Missed class_2 points are mostly high on both x6 and x7, which the current rule base leaves to class_1.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Mcg is MEDIUM AND Gvh is MEDIUM THEN pp",
+     "why": "Missed class_8 points cluster at medium x1 and medium x2, a combination not yet tried.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.5341444270015698,
+   "n_rules": 5
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 96,
+ "runtime_s": 78.75698804855347,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm_anon",
+ "llm_usage": {
+  "calls": 15,
+  "cached": 0,
+  "prompt_tokens": 57438,
+  "completion_tokens": 15623,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

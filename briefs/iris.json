@@ -1,0 +1,42 @@
+{
+  "name": "iris",
+  "task": "Identify the species of an iris flower from four measurements of its sepals and petals.",
+  "features": {
+    "SepalLength": {
+      "desc": "sepal length (cm)",
+      "aliases": [
+        "sepal length (cm)",
+        "sepal_length"
+      ]
+    },
+    "SepalWidth": {
+      "desc": "sepal width (cm)",
+      "aliases": [
+        "sepal width (cm)",
+        "sepal_width"
+      ]
+    },
+    "PetalLength": {
+      "desc": "petal length (cm)",
+      "aliases": [
+        "petal length (cm)",
+        "petal_length"
+      ]
+    },
+    "PetalWidth": {
+      "desc": "petal width (cm)",
+      "aliases": [
+        "petal width (cm)",
+        "petal_width"
+      ]
+    }
+  },
+  "classes": {
+    "Iris-setosa": "Iris setosa",
+    "Iris-versicolor": "Iris versicolor",
+    "Iris-virginica": "Iris virginica",
+    "setosa": "Iris setosa",
+    "versicolor": "Iris versicolor",
+    "virginica": "Iris virginica"
+  }
+}

@@ -1,0 +1,494 @@
+{
+ "dataset": "wine",
+ "fold": 4,
+ "seed": 2,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "1",
+  "2",
+  "3"
+ ],
+ "default_class": "2",
+ "n_train": 143,
+ "n_test": 35,
+ "test": {
+  "accuracy": 0.8857142857142857,
+  "balanced_accuracy": 0.8928571428571429,
+  "macro_f1": 0.8903926482873851
+ },
+ "train": {
+  "accuracy": 0.9440559440559441,
+  "balanced_accuracy": 0.9432624113475176,
+  "macro_f1": 0.9471343245647477
+ },
+ "val_ba_final_loop": 1.0,
+ "else_rate_test": 0.14285714285714285,
+ "n_rules": 4,
+ "n_conditions": 5,
+ "avg_conditions": 1.25,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 5,
+  "conditions": [
+   {
+    "feature": "flavanoids",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.809,
+    "membership_others": 0.172
+   },
+   {
+    "feature": "Alcohol",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.439,
+    "membership_others": 0.096
+   },
+   {
+    "feature": "Proline",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.649,
+    "membership_others": 0.125
+   },
+   {
+    "feature": "ColorIntensity",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.687,
+    "membership_others": 0.174
+   },
+   {
+    "feature": "Hue",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.685,
+    "membership_others": 0.138
+   }
+  ],
+  "partition_shift_mean": 0.15863212476579858,
+  "partition_shift_max": 0.21148748586763455,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "flavanoids",
+     "term": "LOW"
+    }
+   ],
+   "class": "3",
+   "cf": 0.7585807429517825,
+   "meta": {
+    "why": "Most missed class-3 wines have very low flavanoids, which class-2 wines rarely do.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Alcohol",
+     "term": "HIGH"
+    }
+   ],
+   "class": "1",
+   "cf": 0.2171341762801594,
+   "meta": {
+    "why": "Missed class-1 wines have notably higher alcohol content than class-2 wines.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Proline",
+     "term": "LOW"
+    },
+    {
+     "feature": "ColorIntensity",
+     "term": "LOW"
+    }
+   ],
+   "class": "2",
+   "cf": 0.977099658465954,
+   "meta": {
+    "why": "Class-2 points wrongly predicted as 1 have low proline and low colour intensity, a combination rare in class 1.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Hue",
+     "term": "LOW"
+    }
+   ],
+   "class": "3",
+   "cf": 0.9267659292113537,
+   "meta": {
+    "why": "Class 3 is mostly low in hue (66% LOW), while the misclassified class-2 points are mostly medium, so low hue helps separate them from class 2.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF flavanoids is LOW THEN 3 (CF 0.76)   [flavanoids LOW = fully up to 1.07, gone by 1.72]",
+  "IF Alcohol is HIGH THEN 1 (CF 0.22)   [Alcohol HIGH = starts at 13.1, fully from 13.3]",
+  "IF Proline is LOW AND ColorIntensity is LOW THEN 2 (CF 0.98)   [Proline LOW = fully up to 729.9, gone by 841.7; ColorIntensity LOW = fully up to 3.46, gone by 4.04]",
+  "IF Hue is LOW THEN 3 (CF 0.93)   [Hue LOW = fully up to 0.526, gone by 0.78]",
+  "ELSE 2"
+ ],
+ "partitions": {
+  "flavanoids": {
+   "scaled": [
+    0.1544,
+    0.2906,
+    0.7991
+   ],
+   "original": [
+    1.0717096925876841,
+    1.7174813848483208,
+    4.127769087195485
+   ],
+   "terms": {
+    "LOW": "fully up to 1.07, gone by 1.72",
+    "MEDIUM": "from 1.07 to 4.13, peak at 1.72",
+    "HIGH": "starts at 1.72, fully from 4.13"
+   }
+  },
+  "Alcohol": {
+   "scaled": [
+    0.0069,
+    0.5406,
+    0.5906
+   ],
+   "original": [
+    11.05636158029888,
+    13.084092743056008,
+    13.274092743056007
+   ],
+   "terms": {
+    "LOW": "fully up to 11.1, gone by 13.1",
+    "MEDIUM": "from 11.1 to 13.3, peak at 13.1",
+    "HIGH": "starts at 13.1, fully from 13.3"
+   }
+  },
+  "Proline": {
+   "scaled": [
+    0.3223,
+    0.4021,
+    0.9977
+   ],
+   "original": [
+    729.8734138802042,
+    841.7128442806708,
+    1676.7540150609043
+   ],
+   "terms": {
+    "LOW": "fully up to 729.9, gone by 841.7",
+    "MEDIUM": "from 729.9 to 1677, peak at 841.7",
+    "HIGH": "starts at 841.7, fully from 1677"
+   }
+  },
+  "ColorIntensity": {
+   "scaled": [
+    0.1859,
+    0.2359,
+    0.8155
+   ],
+   "original": [
+    3.4582875221080656,
+    4.044287522108066,
+    10.83809999689397
+   ],
+   "terms": {
+    "LOW": "fully up to 3.46, gone by 4.04",
+    "MEDIUM": "from 3.46 to 10.8, peak at 4.04",
+    "HIGH": "starts at 4.04, fully from 10.8"
+   }
+  },
+  "Hue": {
+   "scaled": [
+    0.0373,
+    0.2436,
+    0.9929
+   ],
+   "original": [
+    0.5259224085598286,
+    0.7795934392895949,
+    1.7012411485278283
+   ],
+   "terms": {
+    "LOW": "fully up to 0.526, gone by 0.78",
+    "MEDIUM": "from 0.526 to 1.7, peak at 0.78",
+    "HIGH": "starts at 0.78, fully from 1.7"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9523809523809524,
+   "fit_ba": 0.8903654485049834,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9761904761904763,
+   "fit_ba": 0.9351052048726468,
+   "n_rules": 3
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9761904761904763,
+   "fit_ba": 0.9351052048726468,
+   "n_rules": 3
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9761904761904763,
+   "fit_ba": 0.9351052048726468,
+   "n_rules": 3
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9761904761904763,
+   "fit_ba": 0.9351052048726468,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "val_ba": 1.0,
+   "fit_ba": 0.942857142857143,
+   "n_rules": 4
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF flavanoids is LOW THEN 3",
+     "why": "Most missed class-3 wines have very low flavanoids, which class-2 wines rarely do.",
+     "outcome": "accepted (+0.286 val BA)",
+     "accepted_rule": "IF flavanoids is LOW THEN 3"
+    },
+    {
+     "rule": "IF Alcohol is HIGH THEN 1",
+     "why": "Missed class-1 wines have notably higher alcohol content than class-2 wines.",
+     "outcome": "accepted (+0.333 val BA)",
+     "accepted_rule": "IF Alcohol is HIGH THEN 1"
+    },
+    {
+     "rule": "IF Proline is HIGH THEN 1",
+     "why": "Missed class-1 wines have much higher proline than the wines correctly predicted as class 2.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 0.9523809523809524,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline is LOW AND ColorIntensity is LOW THEN 2",
+     "why": "Class-2 points wrongly predicted as 1 have low proline and low colour intensity, a combination rare in class 1.",
+     "outcome": "accepted (+0.024 val BA)",
+     "accepted_rule": "IF Proline is LOW AND ColorIntensity is LOW THEN 2"
+    },
+    {
+     "rule": "IF Proline is MEDIUM AND AlcalinityOfAsh is LOW THEN 1",
+     "why": "Missed class-1 points have mostly medium proline and lower ash alkalinity, while correctly predicted class-2 points mostly have low alkalinity.",
+     "outcome": "rejected: no validation gain (-0.024)"
+    },
+    {
+     "rule": "IF ColorIntensity is LOW AND Hue is MEDIUM THEN 2",
+     "why": "Class-2 points wrongly predicted as 3 have low colour intensity and medium hue, unlike the high-colour, low-hue class-3 points.",
+     "outcome": "rejected: no validation gain (-0.032)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9761904761904763,
+   "n_rules": 3
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF AlcalinityOfAsh is LOW AND flavanoids is MEDIUM THEN 2",
+     "why": "Class 2 points misread as 3 have low ash alcalinity and medium flavanoids, whereas class 3 is mostly low in flavanoids.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Proline is HIGH AND ColorIntensity is MEDIUM THEN 1",
+     "why": "The missed class 1 points have high proline together with medium colour intensity, unlike the low-proline, low-colour class 2 points.",
+     "outcome": "rejected: no validation gain (-0.048)"
+    },
+    {
+     "rule": "IF Proline is HIGH AND Alcohol is MEDIUM THEN 1",
+     "why": "Class 1 misses combine high proline with medium-to-high alcohol, which class 2 rarely shows.",
+     "outcome": "rejected: no validation gain (-0.081)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9761904761904763,
+   "n_rules": 3
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF ColorIntensity/AlcalinityOfAsh is HIGH THEN 1",
+     "why": "Class 1 misses have higher colour intensity relative to ash alcalinity than the correctly predicted class 2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Hue is MEDIUM AND flavanoids is MEDIUM THEN 2",
+     "why": "Class 2 points that were wrongly sent to class 3 have medium hue and medium flavanoids, a combination class 3 rarely shows.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF AlcalinityOfAsh/flavanoids is LOW THEN 1",
+     "why": "Misclassified class 1 points have a lower alcalinity-to-flavanoids ratio, which separates them from class 2.",
+     "outcome": "rejected: no validation gain (-0.048)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9761904761904763,
+   "n_rules": 3
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline is MEDIUM AND ColorIntensity is HIGH THEN 1",
+     "why": "Missed class-1 wines have mid-to-high proline and high colour intensity, which class 2 wines rarely show.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF Ash is LOW AND Hue is MEDIUM THEN 2",
+     "why": "The misclassified class-2 wines have low ash and medium hue, whereas class-3 wines mostly have medium ash and lower hue.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF Alcohol is HIGH AND AlcalinityOfAsh is LOW THEN 1",
+     "why": "Class-1 wines are high in alcohol, and the missed ones also have low alcalinity of ash, a pattern the existing alcohol-only rule cannot separate from class 2.",
+     "outcome": "rejected: no validation gain (-0.024)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9761904761904763,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Hue is LOW THEN 3",
+     "why": "Class 3 is mostly low in hue (66% LOW), while the misclassified class-2 points are mostly medium, so low hue helps separate them from class 2.",
+     "outcome": "accepted (+0.024 val BA)",
+     "accepted_rule": "IF Hue is LOW THEN 3"
+    },
+    {
+     "rule": "IF Proline is MEDIUM AND Alcohol is MEDIUM THEN 1",
+     "why": "Most missed class-1 wines sit at medium proline and medium alcohol, while the class-2 wines that were correctly predicted have low proline.",
+     "outcome": "rejected: no validation gain (-0.028)"
+    },
+    {
+     "rule": "IF Proline is MEDIUM AND ColorIntensity is MEDIUM THEN 1",
+     "why": "Missed class-1 points have medium proline and medium colour intensity, whereas correctly predicted class-2 wines are mostly low in colour intensity.",
+     "outcome": "rejected: no validation gain (-0.048)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 1.0,
+   "n_rules": 4
+  }
+ ],
+ "stop_reason": "validation balanced accuracy is 1.0, so no new rule can pass the gate",
+ "fits": 48,
+ "runtime_s": 37.44904804229736,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm",
+ "llm_usage": {
+  "calls": 6,
+  "cached": 0,
+  "prompt_tokens": 23212,
+  "completion_tokens": 7276,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

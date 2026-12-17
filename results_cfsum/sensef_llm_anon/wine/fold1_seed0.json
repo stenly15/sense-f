@@ -1,0 +1,362 @@
+{
+ "dataset": "wine",
+ "fold": 1,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": true,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "1",
+  "2",
+  "3"
+ ],
+ "default_class": "2",
+ "n_train": 142,
+ "n_test": 36,
+ "test": {
+  "accuracy": 0.9722222222222222,
+  "balanced_accuracy": 0.9761904761904763,
+  "macro_f1": 0.9717813051146384
+ },
+ "train": {
+  "accuracy": 0.9929577464788732,
+  "balanced_accuracy": 0.9929078014184397,
+  "macro_f1": 0.9935172198846813
+ },
+ "val_ba_final_loop": 1.0,
+ "else_rate_test": 0.1388888888888889,
+ "n_rules": 4,
+ "n_conditions": 5,
+ "avg_conditions": 1.25,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 5,
+  "conditions": [
+   {
+    "feature": "Proline",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.25,
+    "membership_others": 0.0
+   },
+   {
+    "feature": "OD280/OD315",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.73,
+    "membership_others": 0.067
+   },
+   {
+    "feature": "Hue",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.686,
+    "membership_others": 0.188
+   },
+   {
+    "feature": "flavanoids",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.823,
+    "membership_others": 0.177
+   },
+   {
+    "feature": "ColorIntensity",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.671,
+    "membership_others": 0.173
+   }
+  ],
+  "partition_shift_mean": 0.15135105872240417,
+  "partition_shift_max": 0.29903751482314644,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Proline",
+     "term": "HIGH"
+    }
+   ],
+   "class": "1",
+   "cf": 0.5225905094631068,
+   "meta": {
+    "why": "Class_1 points have much higher x13 than the class_2 default, with most missed points at MEDIUM or HIGH.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "OD280/OD315",
+     "term": "LOW"
+    },
+    {
+     "feature": "Hue",
+     "term": "LOW"
+    }
+   ],
+   "class": "3",
+   "cf": 0.8968649837225825,
+   "meta": {
+    "why": "Class_3 points have low x12 and low x11 together, a pattern most class_2 points lack.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "flavanoids",
+     "term": "LOW"
+    }
+   ],
+   "class": "3",
+   "cf": 0.9797632919433353,
+   "meta": {
+    "why": "Class_3 points are concentrated at LOW x7, where class_2 points are rarely found.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "ColorIntensity",
+     "term": "LOW"
+    }
+   ],
+   "class": "2",
+   "cf": 0.9656457173219178,
+   "meta": {
+    "why": "Missed class_2 points have low x1 and low x10, which separates them from class_1 points with higher values.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Proline is HIGH THEN 1 (CF 0.52)   [Proline HIGH = starts at 687.5, fully from 757.6]",
+  "IF OD280/OD315 is LOW AND Hue is LOW THEN 3 (CF 0.90)   [OD280/OD315 LOW = fully up to 1.69, gone by 2.6; Hue LOW = fully up to 0.565, gone by 1.18]",
+  "IF flavanoids is LOW THEN 3 (CF 0.98)   [flavanoids LOW = fully up to 0.833, gone by 1.12]",
+  "IF ColorIntensity is LOW THEN 2 (CF 0.97)   [ColorIntensity LOW = fully up to 3.19, gone by 3.72]",
+  "ELSE 2"
+ ],
+ "partitions": {
+  "Proline": {
+   "scaled": [
+    0.0313,
+    0.2921,
+    0.3421
+   ],
+   "original": [
+    321.9223863347877,
+    687.5352994943169,
+    757.6352994943169
+   ],
+   "terms": {
+    "LOW": "fully up to 321.9, gone by 687.5",
+    "MEDIUM": "from 321.9 to 757.6, peak at 687.5",
+    "HIGH": "starts at 687.5, fully from 757.6"
+   }
+  },
+  "OD280/OD315": {
+   "scaled": [
+    0.1547,
+    0.4876,
+    0.9335
+   ],
+   "original": [
+    1.6922815047584772,
+    2.6011335629322523,
+    3.8183659215478896
+   ],
+   "terms": {
+    "LOW": "fully up to 1.69, gone by 2.6",
+    "MEDIUM": "from 1.69 to 3.82, peak at 2.6",
+    "HIGH": "starts at 2.6, fully from 3.82"
+   }
+  },
+  "Hue": {
+   "scaled": [
+    0.0695,
+    0.5682,
+    0.9678
+   ],
+   "original": [
+    0.5654238337867279,
+    1.1789121472100663,
+    1.6704532429305539
+   ],
+   "terms": {
+    "LOW": "fully up to 0.565, gone by 1.18",
+    "MEDIUM": "from 0.565 to 1.67, peak at 1.18",
+    "HIGH": "starts at 1.18, fully from 1.67"
+   }
+  },
+  "flavanoids": {
+   "scaled": [
+    0.104,
+    0.1652,
+    0.9195
+   ],
+   "original": [
+    0.8331066681122739,
+    1.1229893176069081,
+    4.698363266262253
+   ],
+   "terms": {
+    "LOW": "fully up to 0.833, gone by 1.12",
+    "MEDIUM": "from 0.833 to 4.7, peak at 1.12",
+    "HIGH": "starts at 1.12, fully from 4.7"
+   }
+  },
+  "ColorIntensity": {
+   "scaled": [
+    0.1828,
+    0.2328,
+    0.9996
+   ],
+   "original": [
+    3.1943437375312818,
+    3.7178437375312816,
+    11.746306365148465
+   ],
+   "terms": {
+    "LOW": "fully up to 3.19, gone by 3.72",
+    "MEDIUM": "from 3.19 to 11.7, peak at 3.72",
+    "HIGH": "starts at 3.72, fully from 11.7"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9206349206349206,
+   "fit_ba": 0.9576965669988926,
+   "n_rules": 3
+  },
+  {
+   "round": 2,
+   "val_ba": 1.0,
+   "fit_ba": 0.9904761904761905,
+   "n_rules": 4
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline is HIGH THEN 1",
+     "why": "Class_1 points have much higher x13 than the class_2 default, with most missed points at MEDIUM or HIGH.",
+     "outcome": "accepted (+0.306 val BA)",
+     "accepted_rule": "IF Proline is HIGH THEN 1"
+    },
+    {
+     "rule": "IF OD280/OD315 is LOW AND Hue is LOW THEN 3",
+     "why": "Class_3 points have low x12 and low x11 together, a pattern most class_2 points lack.",
+     "outcome": "accepted (+0.276 val BA)",
+     "accepted_rule": "IF OD280/OD315 is LOW AND Hue is LOW THEN 3"
+    },
+    {
+     "rule": "IF flavanoids is LOW THEN 3",
+     "why": "Class_3 points are concentrated at LOW x7, where class_2 points are rarely found.",
+     "outcome": "accepted (+0.006 val BA)",
+     "accepted_rule": "IF flavanoids is LOW THEN 3"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 3,
+   "removed": [],
+   "val_ba": 0.9206349206349206,
+   "n_rules": 3
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline is MEDIUM AND Alcohol is MEDIUM THEN 1",
+     "why": "Class_1 errors sit at mid-range x13 with mid-range x1, where class_2 points are mostly low on x13.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF AlcalinityOfAsh-MalicAcid is HIGH THEN 1",
+     "why": "The composite x4/x2 separates the missed class_2 points from class_1 better than either part alone.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alcohol is LOW AND ColorIntensity is LOW THEN 2",
+     "why": "Missed class_2 points have low x1 and low x10, which separates them from class_1 points with higher values.",
+     "outcome": "accepted (+0.079 val BA) [pruned]",
+     "accepted_rule": "IF ColorIntensity is LOW THEN 2"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 1.0,
+   "n_rules": 4
+  }
+ ],
+ "stop_reason": "validation balanced accuracy is 1.0, so no new rule can pass the gate",
+ "fits": 15,
+ "runtime_s": 4.8000171184539795,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm_anon",
+ "llm_usage": {
+  "calls": 2,
+  "cached": 0,
+  "prompt_tokens": 6155,
+  "completion_tokens": 520,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

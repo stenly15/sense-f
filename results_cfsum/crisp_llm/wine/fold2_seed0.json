@@ -1,0 +1,272 @@
+{
+ "dataset": "wine",
+ "fold": 2,
+ "seed": 0,
+ "config": {
+  "mode": "crisp",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "1",
+  "2",
+  "3"
+ ],
+ "default_class": "2",
+ "n_train": 142,
+ "n_test": 36,
+ "test": {
+  "accuracy": 0.9444444444444444,
+  "balanced_accuracy": 0.9444444444444445,
+  "macro_f1": 0.9474747474747475
+ },
+ "train": {
+  "accuracy": 0.9859154929577465,
+  "balanced_accuracy": 0.9870598482020654,
+  "macro_f1": 0.9862388130639403
+ },
+ "val_ba_final_loop": 1.0,
+ "else_rate_test": 0.1111111111111111,
+ "n_rules": 4,
+ "n_conditions": 4,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 4,
+  "conditions": [
+   {
+    "feature": "Proline",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.246,
+    "membership_others": 0.0
+   },
+   {
+    "feature": "flavanoids",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.861,
+    "membership_others": 0.182
+   },
+   {
+    "feature": "Hue",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.658,
+    "membership_others": 0.103
+   },
+   {
+    "feature": "ColorIntensity",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.746,
+    "membership_others": 0.268
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Proline",
+     "op": ">",
+     "thr_scaled": 0.3298583551998708,
+     "thr_original": 748.5031137278204
+    }
+   ],
+   "class": "1",
+   "cf": 0.5121107266435986,
+   "meta": {
+    "why": "Cultivar 1 wines have much higher proline (median about 1095 vs 466 for class 2).",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "flavanoids",
+     "op": "<",
+     "thr_scaled": 0.19354137101170796,
+     "thr_original": 1.3622257203639738
+    }
+   ],
+   "class": "3",
+   "cf": 0.7419354838709679,
+   "meta": {
+    "why": "Cultivar 3 wines are mostly low in flavanoids (median 0.685 vs 2.03 for class 2).",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Hue",
+     "op": "<",
+     "thr_scaled": 0.13396001424012924,
+     "thr_original": 0.6619036129585176
+    }
+   ],
+   "class": "3",
+   "cf": 1.0,
+   "meta": {
+    "why": "Cultivar 3 wines have low hue, with most missed class-3 points below this value.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "ColorIntensity",
+     "op": "<",
+     "thr_scaled": 0.15878479970150913,
+     "thr_original": 3.527916844638993
+    }
+   ],
+   "class": "2",
+   "cf": 1.0,
+   "meta": {
+    "why": "The missed class 2 points have much lower colour intensity than correctly predicted class 3 wines.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Proline > 748.5 THEN 1 (CF 0.51)",
+  "IF flavanoids < 1.36 THEN 3 (CF 0.74)",
+  "IF Hue < 0.662 THEN 3 (CF 1.00)",
+  "IF ColorIntensity < 3.53 THEN 2 (CF 1.00)",
+  "ELSE 2"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.8809523809523809,
+   "fit_ba": 0.9672203765227021,
+   "n_rules": 3
+  },
+  {
+   "round": 2,
+   "val_ba": 1.0,
+   "fit_ba": 0.9827242524916944,
+   "n_rules": 4
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline > 1000 THEN 1",
+     "why": "Cultivar 1 wines have much higher proline (median about 1095 vs 466 for class 2).",
+     "outcome": "accepted (+0.262 val BA)",
+     "accepted_rule": "IF Proline > 1000 THEN 1"
+    },
+    {
+     "rule": "IF flavanoids < 1.4 THEN 3",
+     "why": "Cultivar 3 wines are mostly low in flavanoids (median 0.685 vs 2.03 for class 2).",
+     "outcome": "accepted (+0.252 val BA)",
+     "accepted_rule": "IF flavanoids < 1.4 THEN 3"
+    },
+    {
+     "rule": "IF Hue < 0.75 THEN 3",
+     "why": "Cultivar 3 wines have low hue, with most missed class-3 points below this value.",
+     "outcome": "accepted (+0.033 val BA)",
+     "accepted_rule": "IF Hue < 0.75 THEN 3"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 3,
+   "removed": [],
+   "val_ba": 0.8809523809523809,
+   "n_rules": 3
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF MalicAcid > 3.5 THEN 1",
+     "why": "The class 1 points predicted as class 2 have high malic acid, which class 2 rarely reaches.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF ColorIntensity < 3.9 THEN 2",
+     "why": "The missed class 2 points have much lower colour intensity than correctly predicted class 3 wines.",
+     "outcome": "accepted (+0.095 val BA)",
+     "accepted_rule": "IF ColorIntensity < 3.9 THEN 2"
+    },
+    {
+     "rule": "IF Alcohol-Hue < 11.6 THEN 2",
+     "why": "Class 2 points that R3 wrongly sends to class 3 have a low Alcohol-Hue composite, which separates them from true class 3.",
+     "outcome": "accepted (+0.024 val BA)",
+     "accepted_rule": "IF Alcohol-Hue < 11.6 THEN 2"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [
+    "IF Alcohol-Hue < 11.4 THEN 2"
+   ],
+   "val_ba": 1.0,
+   "n_rules": 4
+  }
+ ],
+ "stop_reason": "validation balanced accuracy is 1.0, so no new rule can pass the gate",
+ "fits": 10,
+ "runtime_s": 8.530492305755615,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "crisp_llm",
+ "llm_usage": {
+  "calls": 2,
+  "cached": 0,
+  "prompt_tokens": 5028,
+  "completion_tokens": 1749,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

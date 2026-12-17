@@ -1,0 +1,398 @@
+{
+ "dataset": "newthyroid",
+ "fold": 5,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": true,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "3",
+  "2",
+  "1"
+ ],
+ "default_class": "1",
+ "n_train": 172,
+ "n_test": 43,
+ "test": {
+  "accuracy": 0.8837209302325582,
+  "balanced_accuracy": 0.8555555555555555,
+  "macro_f1": 0.839175654853621
+ },
+ "train": {
+  "accuracy": 0.9244186046511628,
+  "balanced_accuracy": 0.9253968253968253,
+  "macro_f1": 0.9040461593941579
+ },
+ "val_ba_final_loop": 0.9666666666666667,
+ "else_rate_test": 0.6744186046511628,
+ "n_rules": 2,
+ "n_conditions": 3,
+ "avg_conditions": 1.5,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 3,
+  "conditions": [
+   {
+    "feature": "Thyroxin",
+    "word": "HIGH",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.407,
+    "membership_others": 0.002
+   },
+   {
+    "feature": "Thyroxin",
+    "word": "LOW",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.746,
+    "membership_others": 0.328
+   },
+   {
+    "feature": "TSH_value",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.135,
+    "membership_others": 0.0
+   }
+  ],
+  "partition_shift_mean": 0.3362516710814152,
+  "partition_shift_max": 0.44749999578368144,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Thyroxin",
+     "term": "HIGH"
+    }
+   ],
+   "class": "2",
+   "cf": 0.8865864990742425,
+   "meta": {
+    "why": "Missed class_2 points have high x2 and low x5, which separates them from the class_3 majority.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Thyroxin",
+     "term": "LOW"
+    },
+    {
+     "feature": "TSH_value",
+     "term": "HIGH"
+    }
+   ],
+   "class": "3",
+   "cf": 0.8343936026722114,
+   "meta": {
+    "why": "Class_1 errors have mostly low x2 and high x5, a pattern rarely seen in correctly predicted class_3 points.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Thyroxin is HIGH THEN 2 (CF 0.89)   [Thyroxin HIGH = starts at 12, fully from 13.2]",
+  "IF Thyroxin is LOW AND TSH_value is HIGH THEN 3 (CF 0.83)   [Thyroxin LOW = fully up to 4.26, gone by 12; TSH_value HIGH = starts at 2.51, fully from 5.36]",
+  "ELSE 1"
+ ],
+ "partitions": {
+  "Thyroxin": {
+   "scaled": [
+    0.1515,
+    0.4632,
+    0.5132
+   ],
+   "original": [
+    4.256272732309564,
+    11.988011880850442,
+    13.228011880850442
+   ],
+   "terms": {
+    "LOW": "fully up to 4.26, gone by 12",
+    "MEDIUM": "from 4.26 to 13.2, peak at 12",
+    "HIGH": "starts at 12, fully from 13.2"
+   }
+  },
+  "TSH_value": {
+   "scaled": [
+    0.0051,
+    0.0563,
+    0.1063
+   ],
+   "original": [
+    -0.40701944925380074,
+    2.5102406358683336,
+    5.360240635868333
+   ],
+   "terms": {
+    "LOW": "fully up to -0.407, gone by 2.51",
+    "MEDIUM": "from -0.407 to 5.36, peak at 2.51",
+    "HIGH": "starts at 2.51, fully from 5.36"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.6666666666666666,
+   "fit_ba": 0.6793650793650793,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.9042328042328042,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.9042328042328042,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.9042328042328042,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.9042328042328042,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.9042328042328042,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroxin is HIGH AND TSH_value is LOW THEN 2",
+     "why": "Missed class_2 points have high x2 and low x5, which separates them from the class_3 majority.",
+     "outcome": "accepted (+0.322 val BA) [pruned]",
+     "accepted_rule": "IF Thyroxin is HIGH THEN 2"
+    },
+    {
+     "rule": "IF Thyroxin is LOW AND TSH_value is HIGH THEN 3",
+     "why": "Class_1 errors have mostly low x2 and high x5, a pattern rarely seen in correctly predicted class_3 points.",
+     "outcome": "accepted (+0.011 val BA)",
+     "accepted_rule": "IF Thyroxin is LOW AND TSH_value is HIGH THEN 3"
+    },
+    {
+     "rule": "IF TSH_value is HIGH AND Thyroidstimulating is LOW THEN 3",
+     "why": "Missed class_1 points show high x5 with low x4 relative to the class_3 records.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 0.6666666666666666,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroxin is HIGH AND T3resin is HIGH THEN 1",
+     "why": "Class_3 points wrongly sent to class_2 have high x1, whereas true class_2 points rarely have HIGH x1.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF T3resin is LOW THEN 2",
+     "why": "Class_2 points that were missed as class_3 have low x1, and class_3 points are almost never LOW on x1.",
+     "outcome": "accepted (+0.278 val BA)",
+     "accepted_rule": "IF T3resin is LOW THEN 2"
+    },
+    {
+     "rule": "IF TSH_value is MEDIUM THEN 3",
+     "why": "Missed class_1 points have x5 mostly MEDIUM, while correctly predicted class_3 points are almost always LOW on x5.",
+     "outcome": "rejected: no validation gain (-0.222)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF T3resin is LOW THEN 2"
+   ],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroxin is HIGH AND Triiodothyronine is LOW THEN 1",
+     "why": "Missed class_3 points that R1 sends to class_2 have LOW x3 far more often than correct class_2 points do.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Thyroidstimulating is LOW AND TSH_value is HIGH THEN 1",
+     "why": "The class_3 points wrongly predicted as class_1 have LOW x4 and HIGH x5, so this combination should steer them away from class_1.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TSH_value is LOW AND Thyroxin is MEDIUM THEN 2",
+     "why": "Missed class_2 points predicted as class_3 are mostly LOW in x5 and MEDIUM in x2, a pattern class_3 points rarely share.",
+     "outcome": "rejected: no validation gain (-0.044)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF TSH_value-Thyroxin is LOW THEN 2",
+     "why": "Class_2 points missed as class_3 have lower x5-x2 than correct class_3 points, so LOW on this composite should recover them.",
+     "outcome": "rejected: no validation gain (-0.022)"
+    },
+    {
+     "rule": "IF Thyroxin-Thyroidstimulating is HIGH THEN 2",
+     "why": "Composite x2-x4 is higher in correctly predicted class_2 points than in class_3 points wrongly sent to class_2, so HIGH should tighten the class_2 decision.",
+     "outcome": "rejected: no validation gain (-0.044)"
+    },
+    {
+     "rule": "IF TSH_value/Triiodothyronine is HIGH THEN 3",
+     "why": "Composite x5/x3 is much lower in class_3 points wrongly sent to class_1 than in correct class_1 points, so HIGH should separate class_1 more cleanly.",
+     "outcome": "rejected: no validation gain (-0.044)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Thyroxin is HIGH AND TSH_value is LOW THEN 2",
+     "why": "Adding a LOW x5 condition to the HIGH x2 rule should remove the false alarms, since wrong R1 wins have higher x5 and class_2 is mostly LOW on x5.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Thyroxin is LOW AND Thyroidstimulating is MEDIUM THEN 3",
+     "why": "Class_1 has more MEDIUM x4 values than the misclassified class_3 points, which are almost all LOW on x4, so this separates the one false class_1 prediction.",
+     "outcome": "rejected: no validation gain (-0.044)"
+    },
+    {
+     "rule": "IF Thyroxin/T3resin is HIGH THEN 2",
+     "why": "The composite x2/x1 is clearly higher for class_2 points that are currently missed, so it may recover them without relying on x2 alone.",
+     "outcome": "rejected: no validation gain (-0.100)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF TSH_value is LOW AND T3resin is LOW THEN 2",
+     "why": "Class_2 points more often have x5 LOW and x1 LOW than class_3 points, which are rarely x1 LOW.",
+     "outcome": "rejected: no validation gain (-0.011)"
+    },
+    {
+     "rule": "IF Thyroxin is HIGH AND Triiodothyronine is MEDIUM THEN 2",
+     "why": "Adding x3 MEDIUM to R1 should keep the correct class_2 points and drop the class_3 false alarms, which mostly have x3 LOW.",
+     "outcome": "rejected: no validation gain (-0.022)"
+    },
+    {
+     "rule": "IF TSH_value is HIGH AND Thyroidstimulating is MEDIUM THEN 3",
+     "why": "Requiring x4 MEDIUM alongside x5 HIGH should separate class_1 from the class_3 point with x4 LOW that R2 wrongly captures.",
+     "outcome": "rejected: no validation gain (-0.044)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 42,
+ "runtime_s": 36.06954050064087,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm_anon",
+ "llm_usage": {
+  "calls": 6,
+  "cached": 0,
+  "prompt_tokens": 20457,
+  "completion_tokens": 7200,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

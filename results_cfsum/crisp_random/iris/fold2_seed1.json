@@ -1,0 +1,614 @@
+{
+ "dataset": "iris",
+ "fold": 2,
+ "seed": 1,
+ "config": {
+  "mode": "crisp",
+  "proposer": "random",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "random",
+ "classes": [
+  "Iris-setosa",
+  "Iris-versicolor",
+  "Iris-virginica"
+ ],
+ "default_class": "Iris-setosa",
+ "n_train": 120,
+ "n_test": 30,
+ "test": {
+  "accuracy": 0.9,
+  "balanced_accuracy": 0.9,
+  "macro_f1": 0.8976982097186701
+ },
+ "train": {
+  "accuracy": 0.8833333333333333,
+  "balanced_accuracy": 0.8833333333333333,
+  "macro_f1": 0.8771016452558035
+ },
+ "val_ba_final_loop": 0.9666666666666667,
+ "else_rate_test": 0.43333333333333335,
+ "n_rules": 2,
+ "n_conditions": 3,
+ "avg_conditions": 1.5,
+ "semantic": {
+  "direction_agreement": 0.6666666666666666,
+  "n_conditions_checked": 3,
+  "conditions": [
+   {
+    "feature": "SepalLength-SepalWidth",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.059,
+    "membership_others": 0.012
+   },
+   {
+    "feature": "PetalLength",
+    "word": "HIGH",
+    "class": 1,
+    "agrees": false,
+    "membership_class": 0.106,
+    "membership_others": 0.115
+   },
+   {
+    "feature": "PetalLength",
+    "word": "HIGH",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.544,
+    "membership_others": 0.071
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "SepalLength-SepalWidth",
+     "op": "<",
+     "thr_scaled": 0.6191634783673043,
+     "thr_original": 3.4365288995288212
+    },
+    {
+     "feature": "PetalLength",
+     "op": ">",
+     "thr_scaled": 0.2598953937756275,
+     "thr_original": 2.5333828232762023
+    }
+   ],
+   "class": "Iris-versicolor",
+   "cf": 0.3181818181818182,
+   "meta": {
+    "proposer": "random"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "PetalLength",
+     "op": ">",
+     "thr_scaled": 0.6401298555136334,
+     "thr_original": 4.776766147530438
+    }
+   ],
+   "class": "Iris-virginica",
+   "cf": 0.7333333333333333,
+   "meta": {
+    "proposer": "random"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF SepalLength-SepalWidth < 3.44 AND PetalLength > 2.53 THEN Iris-versicolor (CF 0.32)",
+  "IF PetalLength > 4.78 THEN Iris-virginica (CF 0.73)",
+  "ELSE Iris-setosa"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "val_ba": 0.6333333333333333,
+   "fit_ba": 0.6111111111111112,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.6333333333333333,
+   "fit_ba": 0.6111111111111112,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "val_ba": 0.7666666666666666,
+   "fit_ba": 0.7222222222222223,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.7666666666666666,
+   "fit_ba": 0.7222222222222223,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.7666666666666666,
+   "fit_ba": 0.7222222222222223,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "val_ba": 0.8666666666666667,
+   "fit_ba": 0.7888888888888889,
+   "n_rules": 2
+  },
+  {
+   "round": 8,
+   "val_ba": 0.8666666666666667,
+   "fit_ba": 0.7888888888888889,
+   "n_rules": 2
+  },
+  {
+   "round": 9,
+   "val_ba": 0.8666666666666667,
+   "fit_ba": 0.7888888888888889,
+   "n_rules": 2
+  },
+  {
+   "round": 10,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.8111111111111112,
+   "n_rules": 2
+  },
+  {
+   "round": 11,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.8111111111111112,
+   "n_rules": 2
+  },
+  {
+   "round": 12,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.8111111111111112,
+   "n_rules": 2
+  },
+  {
+   "round": 13,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.8111111111111112,
+   "n_rules": 2
+  },
+  {
+   "round": 14,
+   "val_ba": 0.9666666666666667,
+   "fit_ba": 0.8111111111111112,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength < 6.1 AND PetalWidth < 1.3 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalWidth > 3.8 AND SepalLength < 6.9 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalLength > 5 AND PetalLength > 4.6 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalLength-SepalWidth > 3.6 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalLength < 5.6 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalLength > 7.2 AND PetalWidth > 1.4 THEN Iris-virginica",
+     "why": "",
+     "outcome": "accepted (+0.300 val BA) [pruned]",
+     "accepted_rule": "IF SepalLength > 7.2 THEN Iris-virginica"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.6333333333333333,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength > 4.1 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalWidth > 1.8 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalLength < 5.8 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6333333333333333,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalWidth-SepalLength > -2 AND PetalLength < 4.1 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalWidth-SepalLength < -1.9 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalWidth < 3.3 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "accepted (+0.133 val BA)",
+     "accepted_rule": "IF SepalWidth < 3.3 THEN Iris-versicolor"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.7666666666666666,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalLength-SepalWidth > 2.8 AND PetalWidth < 0.2 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalLength < 7.6 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalLength-SepalWidth < 1.5 AND SepalWidth > 2.8 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.7666666666666666,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalLength > 6 THEN Iris-virginica",
+     "why": "",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF SepalLength-SepalWidth < 1.9 AND SepalWidth > 2.6 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalLength-SepalWidth < 4.1 AND PetalLength > 4.6 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.7666666666666666,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalLength < 5 THEN Iris-virginica",
+     "why": "",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF SepalLength-SepalWidth < 3.6 AND PetalLength > 4.9 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "accepted (+0.100 val BA)",
+     "accepted_rule": "IF SepalLength-SepalWidth < 3.6 AND PetalLength > 4.9 THEN Iris-versicolor"
+    },
+    {
+     "rule": "IF PetalWidth < 2.1 AND SepalLength > 4.6 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.067)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF SepalWidth < 2.3 THEN Iris-versicolor"
+   ],
+   "val_ba": 0.8666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 8,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength/SepalLength > 0.28 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalWidth > 0.2 AND SepalLength > 5.1 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalLength < 4.9 AND PetalLength/SepalLength > 0.333 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.8666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 9,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalWidth > 3.3 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalWidth < 0.2 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalLength < 5.9 AND PetalLength > 1.6 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.033)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.8666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 10,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalWidth < 2.3 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF SepalWidth < 3.4 AND PetalLength > 1.6 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalLength > 6.1 AND PetalLength/SepalLength > 0.263 THEN Iris-virginica",
+     "why": "",
+     "outcome": "accepted (+0.100 val BA) [pruned]",
+     "accepted_rule": "IF PetalLength > 6.1 THEN Iris-virginica"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF SepalLength > 5.49 THEN Iris-virginica"
+   ],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 11,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength-SepalWidth < 1.8 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalWidth < 3.2 AND PetalWidth < 1.3 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalWidth < 3.2 AND PetalWidth > 2.5 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 12,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalLength < 6.4 AND PetalLength-SepalWidth < 2.4 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalWidth/SepalWidth < 0.75 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalWidth/SepalWidth > 0.0645 THEN Iris-virginica",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 13,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalLength > 5 AND PetalLength > 5.1 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF PetalLength < 5.6 AND PetalWidth < 0.3 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalLength < 4.9 AND PetalWidth > 0.2 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 14,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF SepalLength > 7.2 AND PetalWidth/SepalWidth > 0.448 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF SepalLength > 6.3 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF PetalLength > 4.8 THEN Iris-versicolor",
+     "why": "",
+     "outcome": "duplicate"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9666666666666667,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 83,
+ "runtime_s": 2.847036123275757,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "crisp_random",
+ "llm_usage": null,
+ "llm_model": null,
+ "llm_settings": null,
+ "brief_unmatched": []
+}

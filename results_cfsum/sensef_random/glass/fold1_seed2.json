@@ -1,0 +1,412 @@
+{
+ "dataset": "glass",
+ "fold": 1,
+ "seed": 2,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "random",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "random",
+ "classes": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6",
+  "7"
+ ],
+ "default_class": "2",
+ "n_train": 171,
+ "n_test": 43,
+ "test": {
+  "accuracy": 0.4883720930232558,
+  "balanced_accuracy": 0.3333333333333333,
+  "macro_f1": 0.29044289044289046
+ },
+ "train": {
+  "accuracy": 0.47953216374269003,
+  "balanced_accuracy": 0.39601449275362316,
+  "macro_f1": 0.3410038986354776
+ },
+ "val_ba_final_loop": 0.4166666666666667,
+ "else_rate_test": 0.8372093023255814,
+ "n_rules": 2,
+ "n_conditions": 3,
+ "avg_conditions": 1.5,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 3,
+  "conditions": [
+   {
+    "feature": "Ca",
+    "word": "LOW",
+    "class": 5,
+    "agrees": true,
+    "membership_class": 0.401,
+    "membership_others": 0.138
+   },
+   {
+    "feature": "Mg",
+    "word": "LOW",
+    "class": 5,
+    "agrees": true,
+    "membership_class": 0.827,
+    "membership_others": 0.041
+   },
+   {
+    "feature": "Ca",
+    "word": "MEDIUM",
+    "class": 3,
+    "agrees": true,
+    "membership_class": 0.644,
+    "membership_others": 0.592
+   }
+  ],
+  "partition_shift_mean": 0.14864393959461258,
+  "partition_shift_max": 0.1715108356877505,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Ca",
+     "term": "LOW"
+    },
+    {
+     "feature": "Mg",
+     "term": "LOW"
+    }
+   ],
+   "class": "7",
+   "cf": 0.35760778563201895,
+   "meta": {
+    "proposer": "random"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Ca",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "5",
+   "cf": 0.5152084997083379,
+   "meta": {
+    "proposer": "random"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Ca is LOW AND Mg is LOW THEN 7 (CF 0.36)   [Ca LOW = fully up to 10.4, gone by 11.3; Mg LOW = fully up to 0.161, gone by 0.77]",
+  "IF Ca is MEDIUM THEN 5 (CF 0.52)   [Ca MEDIUM = from 10.4 to 16.1, peak at 11.3]",
+  "ELSE 2"
+ ],
+ "partitions": {
+  "Ca": {
+   "scaled": [
+    0.4631,
+    0.5471,
+    0.9958
+   ],
+   "original": [
+    10.41338502758597,
+    11.317270465524778,
+    16.144285717110165
+   ],
+   "terms": {
+    "LOW": "fully up to 10.4, gone by 11.3",
+    "MEDIUM": "from 10.4 to 16.1, peak at 11.3",
+    "HIGH": "starts at 11.3, fully from 16.1"
+   }
+  },
+  "Mg": {
+   "scaled": [
+    0.0358,
+    0.1714,
+    0.987
+   ],
+   "original": [
+    0.16065694917440487,
+    0.7696939972019953,
+    4.431746176007546
+   ],
+   "terms": {
+    "LOW": "fully up to 0.161, gone by 0.77",
+    "MEDIUM": "from 0.161 to 4.43, peak at 0.77",
+    "HIGH": "starts at 0.77, fully from 4.43"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.16666666666666666,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.29411764705882354,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.29411764705882354,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.4166666666666667,
+   "fit_ba": 0.3871732026143791,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.4166666666666667,
+   "fit_ba": 0.3871732026143791,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.4166666666666667,
+   "fit_ba": 0.3871732026143791,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.4166666666666667,
+   "fit_ba": 0.3871732026143791,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "val_ba": 0.4166666666666667,
+   "fit_ba": 0.3871732026143791,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mg-Na is LOW AND RI is HIGH THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF RI is MEDIUM AND Ca is MEDIUM THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ca is LOW AND Mg is LOW THEN 7",
+     "why": "",
+     "outcome": "accepted (+0.167 val BA)",
+     "accepted_rule": "IF Ca is LOW AND Mg is LOW THEN 7"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.3333333333333333,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Fe is MEDIUM THEN 5",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ba is MEDIUM THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Fe is HIGH THEN 5",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.3333333333333333,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF K is HIGH THEN 5",
+     "why": "",
+     "outcome": "rejected: covers almost no points after fitting"
+    },
+    {
+     "rule": "IF Fe is LOW THEN 5",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ca is MEDIUM THEN 5",
+     "why": "",
+     "outcome": "accepted (+0.083 val BA)",
+     "accepted_rule": "IF Ca is MEDIUM THEN 5"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.4166666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Na/Fe is LOW THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ba is MEDIUM THEN 6",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF RI is MEDIUM AND Mg is HIGH THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.4166666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mg is MEDIUM AND Si is LOW THEN 6",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Na is HIGH AND K is HIGH THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Si is MEDIUM THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.4166666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RI is LOW AND Na is LOW THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ca/Fe is HIGH AND Fe is MEDIUM THEN 6",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Na is MEDIUM THEN 6",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.4166666666666667,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Ba is LOW AND K is LOW THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Na/Fe is MEDIUM THEN 6",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Fe is MEDIUM AND Al is HIGH THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.4166666666666667,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 42,
+ "runtime_s": 4.090428590774536,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_random",
+ "llm_usage": null,
+ "llm_model": null,
+ "llm_settings": null,
+ "brief_unmatched": []
+}

@@ -1,0 +1,63 @@
+{
+  "name": "wisconsin",
+  "task": "Decide whether a breast tumour is benign or malignant from cytology features of a fine-needle aspirate, each scored 1 to 10 by a cytologist (higher = more abnormal).",
+  "features": {
+    "ClumpThickness": {
+      "desc": "clump thickness (1-10)",
+      "aliases": [
+        "Clump_thickness"
+      ]
+    },
+    "CellSize": {
+      "desc": "uniformity of cell size (1-10)",
+      "aliases": [
+        "Cell_size_uniformity",
+        "UniformityOfCellSize"
+      ]
+    },
+    "CellShape": {
+      "desc": "uniformity of cell shape (1-10)",
+      "aliases": [
+        "Cell_shape_uniformity",
+        "UniformityOfCellShape"
+      ]
+    },
+    "MarginalAdhesion": {
+      "desc": "marginal adhesion (1-10)",
+      "aliases": [
+        "Marginal_adhesion"
+      ]
+    },
+    "EpithelialSize": {
+      "desc": "single epithelial cell size (1-10)",
+      "aliases": [
+        "Single_epi_cell_size"
+      ]
+    },
+    "BareNuclei": {
+      "desc": "bare nuclei (1-10)",
+      "aliases": [
+        "Bare_nuclei"
+      ]
+    },
+    "BlandChromatin": {
+      "desc": "bland chromatin (1-10)",
+      "aliases": [
+        "Bland_chromatin"
+      ]
+    },
+    "NormalNucleoli": {
+      "desc": "normal nucleoli (1-10)",
+      "aliases": [
+        "Normal_nucleoli"
+      ]
+    },
+    "Mitoses": "mitoses (1-10)"
+  },
+  "classes": {
+    "2": "benign",
+    "4": "malignant",
+    "benign": "benign",
+    "malignant": "malignant"
+  }
+}

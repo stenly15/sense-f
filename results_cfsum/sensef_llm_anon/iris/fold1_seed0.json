@@ -1,0 +1,201 @@
+{
+ "dataset": "iris",
+ "fold": 1,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": true,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "Iris-setosa",
+  "Iris-versicolor",
+  "Iris-virginica"
+ ],
+ "default_class": "Iris-setosa",
+ "n_train": 120,
+ "n_test": 30,
+ "test": {
+  "accuracy": 0.9666666666666667,
+  "balanced_accuracy": 0.9666666666666667,
+  "macro_f1": 0.9665831244778613
+ },
+ "train": {
+  "accuracy": 0.9416666666666667,
+  "balanced_accuracy": 0.9416666666666668,
+  "macro_f1": 0.941437908496732
+ },
+ "val_ba_final_loop": 1.0,
+ "else_rate_test": 0.36666666666666664,
+ "n_rules": 2,
+ "n_conditions": 2,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 2,
+  "conditions": [
+   {
+    "feature": "PetalLength",
+    "word": "HIGH",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.582,
+    "membership_others": 0.093
+   },
+   {
+    "feature": "PetalLength",
+    "word": "MEDIUM",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.798,
+    "membership_others": 0.288
+   }
+  ],
+  "partition_shift_mean": 0.1792740207542621,
+  "partition_shift_max": 0.1792740207542621,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "PetalLength",
+     "term": "HIGH"
+    }
+   ],
+   "class": "Iris-virginica",
+   "cf": 0.698537706129808,
+   "meta": {
+    "why": "The largest petal length and width values mark the class_3 points that are currently predicted as class_1.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "PetalLength",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "Iris-versicolor",
+   "cf": 0.8541060531445704,
+   "meta": {
+    "why": "Mid-range petal length and width match the intermediate class that the default rule currently misses.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF PetalLength is HIGH THEN Iris-virginica (CF 0.70)   [PetalLength HIGH = starts at 4.61, fully from 4.9]",
+  "IF PetalLength is MEDIUM THEN Iris-versicolor (CF 0.85)   [PetalLength MEDIUM = from 1.5 to 4.9, peak at 4.61]",
+  "ELSE Iris-setosa"
+ ],
+ "partitions": {
+  "PetalLength": {
+   "scaled": [
+    0.0878,
+    0.6342,
+    0.6842
+   ],
+   "original": [
+    1.5005857548978823,
+    4.614664168496362,
+    4.899664168496362
+   ],
+   "terms": {
+    "LOW": "fully up to 1.5, gone by 4.61",
+    "MEDIUM": "from 1.5 to 4.9, peak at 4.61",
+    "HIGH": "starts at 4.61, fully from 4.9"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 1.0,
+   "fit_ba": 0.9222222222222222,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF PetalLength is HIGH AND PetalWidth is HIGH THEN Iris-virginica",
+     "why": "The largest petal length and width values mark the class_3 points that are currently predicted as class_1.",
+     "outcome": "accepted (+0.333 val BA) [pruned]",
+     "accepted_rule": "IF PetalLength is HIGH THEN Iris-virginica"
+    },
+    {
+     "rule": "IF PetalLength is MEDIUM AND PetalWidth is MEDIUM THEN Iris-versicolor",
+     "why": "Mid-range petal length and width match the intermediate class that the default rule currently misses.",
+     "outcome": "accepted (+0.333 val BA) [pruned]",
+     "accepted_rule": "IF PetalLength is MEDIUM THEN Iris-versicolor"
+    },
+    {
+     "rule": "IF PetalWidth is LOW THEN Iris-setosa",
+     "why": "Very small petal width is the clearest signal of class_1, which the errors show is the only class with low petal values.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 1.0,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "validation balanced accuracy is 1.0, so no new rule can pass the gate",
+ "fits": 10,
+ "runtime_s": 6.417517900466919,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm_anon",
+ "llm_usage": {
+  "calls": 1,
+  "cached": 0,
+  "prompt_tokens": 2136,
+  "completion_tokens": 779,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

@@ -1,0 +1,544 @@
+{
+ "dataset": "ecoli",
+ "fold": 3,
+ "seed": 1,
+ "config": {
+  "mode": "crisp",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "cp",
+  "im",
+  "imS",
+  "imL",
+  "imU",
+  "om",
+  "omL",
+  "pp"
+ ],
+ "default_class": "cp",
+ "n_train": 269,
+ "n_test": 67,
+ "test": {
+  "accuracy": 0.582089552238806,
+  "balanced_accuracy": 0.36836734693877554,
+  "macro_f1": 0.3503959455178967
+ },
+ "train": {
+  "accuracy": 0.5985130111524164,
+  "balanced_accuracy": 0.3430646929824562,
+  "macro_f1": 0.3293398210901596
+ },
+ "val_ba_final_loop": 0.6401946818613485,
+ "else_rate_test": 0.7910447761194029,
+ "n_rules": 3,
+ "n_conditions": 5,
+ "avg_conditions": 1.6666666666666667,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 5,
+  "conditions": [
+   {
+    "feature": "Aac",
+    "word": "HIGH",
+    "class": 5,
+    "agrees": true,
+    "membership_class": 0.657,
+    "membership_others": 0.146
+   },
+   {
+    "feature": "Gvh",
+    "word": "HIGH",
+    "class": 7,
+    "agrees": true,
+    "membership_class": 0.523,
+    "membership_others": 0.084
+   },
+   {
+    "feature": "Aac",
+    "word": "LOW",
+    "class": 7,
+    "agrees": true,
+    "membership_class": 0.283,
+    "membership_others": 0.017
+   },
+   {
+    "feature": "Mcg",
+    "word": "HIGH",
+    "class": 4,
+    "agrees": true,
+    "membership_class": 0.598,
+    "membership_others": 0.193
+   },
+   {
+    "feature": "Alm2",
+    "word": "HIGH",
+    "class": 4,
+    "agrees": true,
+    "membership_class": 0.39,
+    "membership_others": 0.152
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Aac",
+     "op": ">",
+     "thr_scaled": 0.8068271658720637,
+     "thr_original": 69.96665476738129
+    }
+   ],
+   "class": "om",
+   "cf": 0.7423915479430125,
+   "meta": {
+    "why": "Outer-membrane proteins that were missed by cp tend to score high on both the Gvh signal method and the amino-acid content discriminant.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Gvh",
+     "op": ">",
+     "thr_scaled": 0.7204608943583799,
+     "thr_original": 63.68009780917905
+    },
+    {
+     "feature": "Aac",
+     "op": "<",
+     "thr_scaled": 0.6513554141401234,
+     "thr_original": 57.062499373630246
+    }
+   ],
+   "class": "pp",
+   "cf": 0.6760310001162846,
+   "meta": {
+    "why": "Missed periplasmic proteins have high Gvh scores and somewhat lower Aac than correctly predicted cytoplasmic proteins.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Mcg",
+     "op": ">",
+     "thr_scaled": 0.787007181327269,
+     "thr_original": 70.04363913812693
+    },
+    {
+     "feature": "Alm2",
+     "op": ">",
+     "thr_scaled": 0.5617400097774076,
+     "thr_original": 56.05052095818594
+    }
+   ],
+   "class": "imU",
+   "cf": 0.6550308008213552,
+   "meta": {
+    "why": "Strong signal-sequence score combined with very high post-signal membrane score points to uncleavable signal anchors, which were confused with im.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Aac > 70 THEN om (CF 0.74)",
+  "IF Gvh > 63.7 AND Aac < 57.1 THEN pp (CF 0.68)",
+  "IF Mcg > 70 AND Alm2 > 56.1 THEN imU (CF 0.66)",
+  "ELSE cp"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.14285714285714285,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "val_ba": 0.27777777777777773,
+   "fit_ba": 0.23214285714285715,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.4863485280151947,
+   "fit_ba": 0.41235213297141515,
+   "n_rules": 3
+  },
+  {
+   "round": 4,
+   "val_ba": 0.5835707502374169,
+   "fit_ba": 0.4924399316376797,
+   "n_rules": 4
+  },
+  {
+   "round": 5,
+   "val_ba": 0.5835707502374169,
+   "fit_ba": 0.4924399316376797,
+   "n_rules": 4
+  },
+  {
+   "round": 6,
+   "val_ba": 0.6401946818613485,
+   "fit_ba": 0.4780448879059013,
+   "n_rules": 4
+  },
+  {
+   "round": 7,
+   "val_ba": 0.6401946818613485,
+   "fit_ba": 0.4780448879059013,
+   "n_rules": 4
+  },
+  {
+   "round": 8,
+   "val_ba": 0.6401946818613485,
+   "fit_ba": 0.4780448879059013,
+   "n_rules": 4
+  },
+  {
+   "round": 9,
+   "val_ba": 0.6401946818613485,
+   "fit_ba": 0.4780448879059013,
+   "n_rules": 4
+  },
+  {
+   "round": 10,
+   "val_ba": 0.6401946818613485,
+   "fit_ba": 0.4780448879059013,
+   "n_rules": 4
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1 > 60 THEN im",
+     "why": "High ALOM membrane-spanning scores indicate transmembrane helices, typical of inner membrane proteins.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg > 60 THEN pp",
+     "why": "High McGeoch signal sequence scores mark signal peptides that send proteins to the periplasm or outer membrane.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Gvh > 60 THEN pp",
+     "why": "High von Heijne cleavage-site scores indicate a signal sequence exported beyond the cytoplasm.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.16666666666666666,
+   "n_rules": 0
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1 > 70 THEN im",
+     "why": "Very strong ALOM membrane-spanning score indicates transmembrane inner membrane proteins, which are mostly missed as cytoplasmic.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Mcg > 60 AND Alm1 < 60 THEN pp",
+     "why": "High McGeoch signal score without strong transmembrane segments suggests a signal-bearing periplasmic or exported protein.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg > 70 AND Alm1 > 70 THEN imU",
+     "why": "Strong signal sequence score together with a strong membrane-spanning region suggests an uncleavable signal anchor in the inner membrane.",
+     "outcome": "accepted (+0.111 val BA)",
+     "accepted_rule": "IF Mcg > 70 AND Alm1 > 70 THEN imU"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.27777777777777773,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mcg > 60 AND Gvh > 60 THEN pp",
+     "why": "Periplasmic proteins that were missed by cp have high McGeoch and Gvh signal scores together, which should separate them from the cytoplasmic majority.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Gvh > 70 AND Aac > 60 THEN om",
+     "why": "Outer-membrane proteins that were missed by cp tend to score high on both the Gvh signal method and the amino-acid content discriminant.",
+     "outcome": "accepted (+0.160 val BA) [pruned]",
+     "accepted_rule": "IF Aac > 60 THEN om"
+    },
+    {
+     "rule": "IF Alm2 > 70 AND Gvh > 40 THEN im",
+     "why": "Missed inner-membrane proteins have high ALOM scores after excluding signal regions and moderate-to-high Gvh scores.",
+     "outcome": "accepted (+0.048 val BA) [pruned]",
+     "accepted_rule": "IF Alm2 > 70 THEN im"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 0.4863485280151947,
+   "n_rules": 3
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1-Alm2 > 30 THEN im",
+     "why": "Inner-membrane proteins missed as cp have a large gap between full ALOM and signal-excluded ALOM scores, which the composite separates well.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg-Alm2 > -20 THEN imU",
+     "why": "Uncleavable-signal inner-membrane proteins that were predicted im show higher Mcg-Alm2 composite values than correctly predicted im proteins.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Gvh > 60 AND Aac < 50 THEN pp",
+     "why": "Missed periplasmic proteins have high Gvh scores and somewhat lower Aac than correctly predicted cytoplasmic proteins.",
+     "outcome": "accepted (+0.097 val BA)",
+     "accepted_rule": "IF Gvh > 60 AND Aac < 50 THEN pp"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.5835707502374169,
+   "n_rules": 4
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1-Alm2 > 45 THEN im",
+     "why": "Strong membrane-spanning score without a cleavable signal region marks inner membrane proteins that were predicted as cp.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Mcg > 60 AND Aac < 50 THEN pp",
+     "why": "High McGeoch signal score combined with low amino-acid content score points to periplasmic proteins that were predicted as cp.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg/Alm2 > 0.75 THEN imU",
+     "why": "A high ratio of signal score to post-signal membrane score separates uncleavable-signal proteins from cleavable inner membrane proteins.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.5835707502374169,
+   "n_rules": 4
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alm1 > 60 AND Alm2 < 50 THEN im",
+     "why": "High membrane-spanning score without the signal region, typical of inner membrane proteins that were predicted as cp.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mcg > 55 AND Alm1 < 50 THEN pp",
+     "why": "High McGeoch signal score with only moderate membrane-spanning score suggests a periplasmic protein missed as cp.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Mcg > 60 AND Alm2 > 75 THEN imU",
+     "why": "Strong signal-sequence score combined with very high post-signal membrane score points to uncleavable signal anchors, which were confused with im.",
+     "outcome": "accepted (+0.057 val BA)",
+     "accepted_rule": "IF Mcg > 60 AND Alm2 > 75 THEN imU"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF Mcg > 75.7 AND Alm1 > 64.9 THEN imU"
+   ],
+   "val_ba": 0.6401946818613485,
+   "n_rules": 4
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mcg > 65 AND Gvh > 45 THEN pp",
+     "why": "Missed periplasmic proteins have high McGeoch scores and mid-to-high von Heijne scores, which cp rules otherwise absorb.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Gvh-Alm2 > 25 THEN im",
+     "why": "Inner-membrane proteins predicted as cp have higher Gvh-Alm2 composite values than correctly predicted cytoplasmic proteins.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm2-Gvh > 40 THEN im",
+     "why": "The Alm2-Gvh composite separates missed inner-membrane proteins from imU points better than either part alone.",
+     "outcome": "rejected: no validation gain (-0.020)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6401946818613485,
+   "n_rules": 4
+  },
+  {
+   "round": 8,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mcg > 60 AND Alm2 < 50 THEN pp",
+     "why": "High Mcg with low membrane-spanning score in Alm2 marks missed periplasmic proteins that were predicted cytoplasmic.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1 > 60 AND Gvh > 45 THEN im",
+     "why": "Strong ALOM membrane-spanning signal together with moderate-to-high Gvh separates missed inner-membrane proteins from cytoplasmic ones.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm2-Mcg > 12 THEN im",
+     "why": "Alm2 exceeding Mcg by a margin favours plain inner membrane over the uncleavable-signal class that was over-predicted.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6401946818613485,
+   "n_rules": 4
+  },
+  {
+   "round": 9,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Gvh > 45 AND Alm1 < 50 THEN pp",
+     "why": "Missed periplasmic proteins have higher Gvh and mid-range Alm1 scores, separating them from cytoplasmic ones.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alm1-Alm2 > 40 THEN im",
+     "why": "The composite Alm1-Alm2 separates missed inner-membrane proteins from cytoplasmic ones better than either part alone.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Alm2 > 80 AND Gvh < 45 THEN im",
+     "why": "Inner-membrane proteins that were predicted imU have very high Alm2 and low Gvh, which marks them as uncleaved-signal membrane proteins rather than imU.",
+     "outcome": "rejected: no validation gain (-0.014)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6401946818613485,
+   "n_rules": 4
+  },
+  {
+   "round": 10,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mcg > 60 AND Alm1 < 55 THEN pp",
+     "why": "Missed periplasmic proteins have high McGeoch scores but moderate ALOM membrane-spanning scores, unlike true cytoplasmic proteins.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Alm1 > 70 AND Alm2 < 25 THEN im",
+     "why": "A strong membrane-spanning signal that disappears once signal regions are excluded suggests a non-cleaved inner membrane protein misread as cytoplasmic.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Gvh < 40 AND Mcg < 74 THEN im",
+     "why": "Low von Heijne scores with moderate McGeoch scores match inner membrane proteins that were wrongly labelled imU.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6401946818613485,
+   "n_rules": 4
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 52,
+ "runtime_s": 47.66562485694885,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "crisp_llm",
+ "llm_usage": {
+  "calls": 10,
+  "cached": 0,
+  "prompt_tokens": 35281,
+  "completion_tokens": 9095,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

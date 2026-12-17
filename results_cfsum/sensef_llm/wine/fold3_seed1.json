@@ -1,0 +1,336 @@
+{
+ "dataset": "wine",
+ "fold": 3,
+ "seed": 1,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "1",
+  "2",
+  "3"
+ ],
+ "default_class": "2",
+ "n_train": 142,
+ "n_test": 36,
+ "test": {
+  "accuracy": 0.9444444444444444,
+  "balanced_accuracy": 0.9523809523809524,
+  "macro_f1": 0.9451526251526251
+ },
+ "train": {
+  "accuracy": 0.9859154929577465,
+  "balanced_accuracy": 0.9883040935672515,
+  "macro_f1": 0.9862098427887901
+ },
+ "val_ba_final_loop": 1.0,
+ "else_rate_test": 0.3333333333333333,
+ "n_rules": 3,
+ "n_conditions": 5,
+ "avg_conditions": 1.6666666666666667,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 5,
+  "conditions": [
+   {
+    "feature": "Proline",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.263,
+    "membership_others": 0.0
+   },
+   {
+    "feature": "Alcohol",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.411,
+    "membership_others": 0.104
+   },
+   {
+    "feature": "flavanoids",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.804,
+    "membership_others": 0.175
+   },
+   {
+    "feature": "Hue",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.675,
+    "membership_others": 0.133
+   },
+   {
+    "feature": "Hue",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.684,
+    "membership_others": 0.125
+   }
+  ],
+  "partition_shift_mean": 0.2023241820156723,
+  "partition_shift_max": 0.3409245228861451,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Proline",
+     "term": "HIGH"
+    },
+    {
+     "feature": "Alcohol",
+     "term": "HIGH"
+    }
+   ],
+   "class": "1",
+   "cf": 0.5655525402338424,
+   "meta": {
+    "why": "Class 1 misses have high proline and high alcohol, which the default class 2 does not capture.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "flavanoids",
+     "term": "LOW"
+    },
+    {
+     "feature": "Hue",
+     "term": "LOW"
+    }
+   ],
+   "class": "3",
+   "cf": 0.857873197060079,
+   "meta": {
+    "why": "Class 3 misses are mostly low in flavanoids and hue, a combination that class 2 rarely shows.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Hue",
+     "term": "LOW"
+    }
+   ],
+   "class": "3",
+   "cf": 0.1129520286795771,
+   "meta": {
+    "why": "Class 3 misses combine low hue with medium-to-high colour intensity, unlike the class 2 points predicted by default.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Proline is HIGH AND Alcohol is HIGH THEN 1 (CF 0.57)   [Proline HIGH = starts at 568.3, fully from 760.1; Alcohol HIGH = starts at 12.5, fully from 12.9]",
+  "IF flavanoids is LOW AND Hue is LOW THEN 3 (CF 0.86)   [flavanoids LOW = fully up to 1.13, gone by 1.75; Hue LOW = fully up to 0.608, gone by 1.32]",
+  "IF Hue is LOW THEN 3 (CF 0.11)   [Hue LOW = fully up to 0.608, gone by 1.32]",
+  "ELSE 2"
+ ],
+ "partitions": {
+  "Proline": {
+   "scaled": [
+    0.0737,
+    0.2071,
+    0.3439
+   ],
+   "original": [
+    381.3732271956797,
+    568.3059678103214,
+    760.138716126232
+   ],
+   "terms": {
+    "LOW": "fully up to 381.4, gone by 568.3",
+    "MEDIUM": "from 381.4 to 760.1, peak at 568.3",
+    "HIGH": "starts at 568.3, fully from 760.1"
+   }
+  },
+  "Alcohol": {
+   "scaled": [
+    0.081,
+    0.3894,
+    0.4987
+   ],
+   "original": [
+    11.337893572415279,
+    12.509550423844455,
+    12.925186609849359
+   ],
+   "terms": {
+    "LOW": "fully up to 11.3, gone by 12.5",
+    "MEDIUM": "from 11.3 to 12.9, peak at 12.5",
+    "HIGH": "starts at 12.5, fully from 12.9"
+   }
+  },
+  "flavanoids": {
+   "scaled": [
+    0.1664,
+    0.2966,
+    0.9676
+   ],
+   "original": [
+    1.1288515289770467,
+    1.7457003221460654,
+    4.926214451266348
+   ],
+   "terms": {
+    "LOW": "fully up to 1.13, gone by 1.75",
+    "MEDIUM": "from 1.13 to 4.93, peak at 1.75",
+    "HIGH": "starts at 1.75, fully from 4.93"
+   }
+  },
+  "Hue": {
+   "scaled": [
+    0.1041,
+    0.6815,
+    0.9757
+   ],
+   "original": [
+    0.6080824267860475,
+    1.3182274905347877,
+    1.6801656944967016
+   ],
+   "terms": {
+    "LOW": "fully up to 0.608, gone by 1.32",
+    "MEDIUM": "from 0.608 to 1.68, peak at 1.32",
+    "HIGH": "starts at 1.32, fully from 1.68"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9761904761904763,
+   "fit_ba": 0.9725913621262459,
+   "n_rules": 3
+  },
+  {
+   "round": 2,
+   "val_ba": 1.0,
+   "fit_ba": 0.9708194905869325,
+   "n_rules": 3
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline is HIGH AND Alcohol is HIGH THEN 1",
+     "why": "Class 1 misses have high proline and high alcohol, which the default class 2 does not capture.",
+     "outcome": "accepted (+0.333 val BA)",
+     "accepted_rule": "IF Proline is HIGH AND Alcohol is HIGH THEN 1"
+    },
+    {
+     "rule": "IF flavanoids is LOW AND Hue is LOW THEN 3",
+     "why": "Class 3 misses are mostly low in flavanoids and hue, a combination that class 2 rarely shows.",
+     "outcome": "accepted (+0.300 val BA)",
+     "accepted_rule": "IF flavanoids is LOW AND Hue is LOW THEN 3"
+    },
+    {
+     "rule": "IF Hue is LOW AND ColorIntensity is MEDIUM THEN 3",
+     "why": "Class 3 misses combine low hue with medium-to-high colour intensity, unlike the class 2 points predicted by default.",
+     "outcome": "accepted (+0.010 val BA) [pruned]",
+     "accepted_rule": "IF Hue is LOW THEN 3"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 3,
+   "removed": [],
+   "val_ba": 0.9761904761904763,
+   "n_rules": 3
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF OD280/OD315 is LOW AND Proanthocyanins is LOW THEN 3",
+     "why": "Class 3 misclassified as 1 has very low protein-indicator and proanthocyanin values, which separate it from cultivar 1.",
+     "outcome": "accepted (+0.024 val BA) [pruned]",
+     "accepted_rule": "IF Proanthocyanins is LOW THEN 3"
+    },
+    {
+     "rule": "IF Proline is HIGH AND ColorIntensity is LOW THEN 2",
+     "why": "Class 2 errors predicted as 3 have high proline but low colour intensity, a combination rare in class 3.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF AlcalinityOfAsh is HIGH AND ColorIntensity is LOW THEN 2",
+     "why": "Class 2 errors predicted as 1 have high ash alcalinity and low colour intensity, a combination almost absent in class 1.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF Proanthocyanins is LOW THEN 3"
+   ],
+   "val_ba": 1.0,
+   "n_rules": 3
+  }
+ ],
+ "stop_reason": "validation balanced accuracy is 1.0, so no new rule can pass the gate",
+ "fits": 23,
+ "runtime_s": 10.484116315841675,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm",
+ "llm_usage": {
+  "calls": 2,
+  "cached": 0,
+  "prompt_tokens": 7184,
+  "completion_tokens": 1820,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

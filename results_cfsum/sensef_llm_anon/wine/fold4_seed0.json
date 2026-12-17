@@ -1,0 +1,424 @@
+{
+ "dataset": "wine",
+ "fold": 4,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": true,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "1",
+  "2",
+  "3"
+ ],
+ "default_class": "2",
+ "n_train": 143,
+ "n_test": 35,
+ "test": {
+  "accuracy": 0.9142857142857143,
+  "balanced_accuracy": 0.8888888888888888,
+  "macro_f1": 0.8977777777777778
+ },
+ "train": {
+  "accuracy": 0.972027972027972,
+  "balanced_accuracy": 0.9726648864386825,
+  "macro_f1": 0.9720616363284691
+ },
+ "val_ba_final_loop": 0.9722222222222222,
+ "else_rate_test": 0.11428571428571428,
+ "n_rules": 3,
+ "n_conditions": 3,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 3,
+  "conditions": [
+   {
+    "feature": "OD280/OD315",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.729,
+    "membership_others": 0.06
+   },
+   {
+    "feature": "Proline",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.243,
+    "membership_others": 0.0
+   },
+   {
+    "feature": "ColorIntensity",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.686,
+    "membership_others": 0.215
+   }
+  ],
+  "partition_shift_mean": 0.2319670089434341,
+  "partition_shift_max": 0.3628851402186964,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "OD280/OD315",
+     "term": "LOW"
+    }
+   ],
+   "class": "3",
+   "cf": 0.8120462420320609,
+   "meta": {
+    "why": "Class_3 points tend to have medium x10 together with low x12, a pattern rarely seen in class_2 points.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Proline",
+     "term": "HIGH"
+    }
+   ],
+   "class": "1",
+   "cf": 0.5443717672885248,
+   "meta": {
+    "why": "Class_1 points have high x13 and high x1 (median x1 13.8 vs 12.3 for class_2), and the combination separates them from class_2.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "ColorIntensity",
+     "term": "LOW"
+    }
+   ],
+   "class": "2",
+   "cf": 0.955039932538594,
+   "meta": {
+    "why": "Misclassified class_2 points have lower x10 than true class_3 points, so LOW x10 within the x12 LOW group suggests class_2.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF OD280/OD315 is LOW THEN 3 (CF 0.81)   [OD280/OD315 LOW = fully up to 2.03, gone by 2.18]",
+  "IF Proline is HIGH THEN 1 (CF 0.54)   [Proline HIGH = starts at 687, fully from 757.1]",
+  "IF ColorIntensity is LOW THEN 2 (CF 0.96)   [ColorIntensity LOW = fully up to 3.24, gone by 3.83]",
+  "ELSE 2"
+ ],
+ "partitions": {
+  "OD280/OD315": {
+   "scaled": [
+    0.2789,
+    0.3351,
+    0.9058
+   ],
+   "original": [
+    2.0313982665032952,
+    2.1847495115420905,
+    3.742897667539457
+   ],
+   "terms": {
+    "LOW": "fully up to 2.03, gone by 2.18",
+    "MEDIUM": "from 2.03 to 3.74, peak at 2.18",
+    "HIGH": "starts at 2.18, fully from 3.74"
+   }
+  },
+  "Proline": {
+   "scaled": [
+    0.2221,
+    0.2917,
+    0.3417
+   ],
+   "original": [
+    589.3871219108728,
+    686.9961110755178,
+    757.0961110755179
+   ],
+   "terms": {
+    "LOW": "fully up to 589.4, gone by 687",
+    "MEDIUM": "from 589.4 to 757.1, peak at 687",
+    "HIGH": "starts at 687, fully from 757.1"
+   }
+  },
+  "ColorIntensity": {
+   "scaled": [
+    0.1675,
+    0.2175,
+    0.989
+   ],
+   "original": [
+    3.242592179535069,
+    3.82859217953507,
+    12.870569025484244
+   ],
+   "terms": {
+    "LOW": "fully up to 3.24, gone by 3.83",
+    "MEDIUM": "from 3.24 to 12.9, peak at 3.83",
+    "HIGH": "starts at 3.83, fully from 12.9"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9246031746031745,
+   "fit_ba": 0.9402222476801466,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9722222222222222,
+   "fit_ba": 0.963478061633635,
+   "n_rules": 3
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9722222222222222,
+   "fit_ba": 0.963478061633635,
+   "n_rules": 3
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9722222222222222,
+   "fit_ba": 0.963478061633635,
+   "n_rules": 3
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9722222222222222,
+   "fit_ba": 0.963478061633635,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "val_ba": 0.9722222222222222,
+   "fit_ba": 0.963478061633635,
+   "n_rules": 3
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF ColorIntensity is MEDIUM AND OD280/OD315 is LOW THEN 3",
+     "why": "Class_3 points tend to have medium x10 together with low x12, a pattern rarely seen in class_2 points.",
+     "outcome": "accepted (+0.310 val BA) [pruned]",
+     "accepted_rule": "IF OD280/OD315 is LOW THEN 3"
+    },
+    {
+     "rule": "IF flavanoids is LOW THEN 3",
+     "why": "Class_3 points have very low x7 (median 0.68 vs 2.03 for class_2), and LOW x7 covers 82% of the missed class_3 points.",
+     "outcome": "rejected: no validation gain (-0.057)"
+    },
+    {
+     "rule": "IF Proline is HIGH AND Alcohol is HIGH THEN 1",
+     "why": "Class_1 points have high x13 and high x1 (median x1 13.8 vs 12.3 for class_2), and the combination separates them from class_2.",
+     "outcome": "accepted (+0.282 val BA) [pruned]",
+     "accepted_rule": "IF Proline is HIGH THEN 1"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 0.9246031746031745,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF OD280/OD315 is LOW AND Hue is MEDIUM THEN 2",
+     "why": "Among x12 LOW points, class_2 misclassifications tend to have MEDIUM x11 while true class_3 points are mostly LOW x11.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF OD280/OD315 is LOW AND ColorIntensity is LOW THEN 2",
+     "why": "Misclassified class_2 points have lower x10 than true class_3 points, so LOW x10 within the x12 LOW group suggests class_2.",
+     "outcome": "accepted (+0.048 val BA) [pruned]",
+     "accepted_rule": "IF ColorIntensity is LOW THEN 2"
+    },
+    {
+     "rule": "IF Proanthocyanins is LOW AND flavanoids is LOW THEN 3",
+     "why": "Class_3 points that were predicted as class_2 have very low x9 and x7, which this pair captures more specifically than x7 alone.",
+     "outcome": "rejected: no validation gain (-0.028)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9722222222222222,
+   "n_rules": 3
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF flavanoids is MEDIUM AND Hue is MEDIUM THEN 2",
+     "why": "Class_2 points that were wrongly sent to class_3 sit mostly at MEDIUM on x7 and x11, where class_3 points tend to be LOW.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF MalicAcid is HIGH THEN 1",
+     "why": "The misclassified class_1 point has high x2, while class_2 points are mostly LOW or MEDIUM on x2.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ash-Proanthocyanins is HIGH THEN 3",
+     "why": "The composite x3-x9 separates the misclassified class_3 point from class_2 points well, with class_3 values higher.",
+     "outcome": "rejected: no validation gain (-0.028)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9722222222222222,
+   "n_rules": 3
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline/NonflavanoidsPhenols is HIGH THEN 3",
+     "why": "The composite x13/x8 is lower in the class_2 points wrongly sent to class_3, so a high value should point to class_3 instead.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Hue/ColorIntensity is LOW THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF TotalPhenols is LOW AND Ash is HIGH THEN 3",
+     "why": "The misclassified class_3 point has low x6 and high x3, a combination that separates it from the class_2 points it was confused with.",
+     "outcome": "rejected: no validation gain (-0.028)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9722222222222222,
+   "n_rules": 3
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF MalicAcid is HIGH AND ColorIntensity is MEDIUM THEN 1",
+     "why": "The missed class_1 point has high x2 and medium x10, a combination that the correctly predicted class_2 points lack.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Proline is LOW AND flavanoids is MEDIUM THEN 2",
+     "why": "Misclassified class_2 points have low x13 and higher x7 than the correctly predicted class_3 points, so this pairing should separate them.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF flavanoids is LOW AND NonflavanoidsPhenols is MEDIUM THEN 3",
+     "why": "The missed class_3 point has very low x7 and a medium x8, which the class_2 points rarely share.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9722222222222222,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline is LOW AND Hue is MEDIUM THEN 2",
+     "why": "Missed class_2 points have low x13 and medium x11, which separates them from the class_3 points that were wrongly predicted as class_3.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF TotalPhenols is LOW AND NonflavanoidsPhenols is HIGH THEN 3",
+     "why": "Missed class_3 points have low x6 with high x8, while class_2 points mostly have medium x6 and lower x8.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF Magnesium is HIGH AND Alcohol is HIGH THEN 1",
+     "why": "The missed class_1 point has high x5 and high x1, while class_2 points with these values are rare.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9722222222222222,
+   "n_rules": 3
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 48,
+ "runtime_s": 29.40009641647339,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm_anon",
+ "llm_usage": {
+  "calls": 6,
+  "cached": 0,
+  "prompt_tokens": 24003,
+  "completion_tokens": 5630,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

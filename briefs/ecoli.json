@@ -1,0 +1,23 @@
+{
+  "name": "ecoli",
+  "task": "Predict where a protein is located in an E. coli cell from scores computed on its amino-acid sequence.",
+  "features": {
+    "Mcg": "McGeoch's method for signal sequence recognition (score)",
+    "Gvh": "von Heijne's method for signal sequence recognition (score)",
+    "Lip": "von Heijne's signal peptidase II consensus sequence score (binary)",
+    "Chg": "presence of charge on the N-terminus of predicted lipoproteins (binary)",
+    "Aac": "discriminant score of amino-acid content (outer membrane and periplasmic proteins)",
+    "Alm1": "ALOM membrane-spanning region prediction score",
+    "Alm2": "ALOM score after excluding putative cleavable signal regions"
+  },
+  "classes": {
+    "cp": "cytoplasm",
+    "im": "inner membrane without signal sequence",
+    "pp": "periplasm",
+    "imU": "inner membrane, uncleavable signal sequence",
+    "om": "outer membrane",
+    "omL": "outer membrane lipoprotein",
+    "imL": "inner membrane lipoprotein",
+    "imS": "inner membrane, cleavable signal sequence"
+  }
+}

@@ -1,0 +1,534 @@
+{
+ "dataset": "glass",
+ "fold": 4,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": true,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6",
+  "7"
+ ],
+ "default_class": "2",
+ "n_train": 171,
+ "n_test": 43,
+ "test": {
+  "accuracy": 0.4418604651162791,
+  "balanced_accuracy": 0.33888888888888885,
+  "macro_f1": 0.2828798185941043
+ },
+ "train": {
+  "accuracy": 0.4678362573099415,
+  "balanced_accuracy": 0.40188880969351387,
+  "macro_f1": 0.3260142670995384
+ },
+ "val_ba_final_loop": 0.35555555555555557,
+ "else_rate_test": 0.7906976744186046,
+ "n_rules": 3,
+ "n_conditions": 5,
+ "avg_conditions": 1.6666666666666667,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 5,
+  "conditions": [
+   {
+    "feature": "Mg",
+    "word": "LOW",
+    "class": 5,
+    "agrees": true,
+    "membership_class": 0.921,
+    "membership_others": 0.074
+   },
+   {
+    "feature": "Ba",
+    "word": "MEDIUM",
+    "class": 5,
+    "agrees": true,
+    "membership_class": 0.557,
+    "membership_others": 0.0
+   },
+   {
+    "feature": "Ba",
+    "word": "HIGH",
+    "class": 5,
+    "agrees": true,
+    "membership_class": 0.181,
+    "membership_others": 0.007
+   },
+   {
+    "feature": "Mg",
+    "word": "LOW",
+    "class": 3,
+    "agrees": true,
+    "membership_class": 0.817,
+    "membership_others": 0.082
+   },
+   {
+    "feature": "Ba",
+    "word": "LOW",
+    "class": 3,
+    "agrees": true,
+    "membership_class": 1.0,
+    "membership_others": 0.512
+   }
+  ],
+  "partition_shift_mean": 0.15430988236715962,
+  "partition_shift_max": 0.16476150725022212,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Mg",
+     "term": "LOW"
+    },
+    {
+     "feature": "Ba",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "7",
+   "cf": 1.0,
+   "meta": {
+    "why": "Class_6 points cluster at low x3 with nonzero x8, separating them from class_2 points that have high x3.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Ba",
+     "term": "HIGH"
+    }
+   ],
+   "class": "7",
+   "cf": 0.6148963574564471,
+   "meta": {
+    "why": "Missed class_6 points have much higher x8 than the correctly predicted class_2 points, which are all LOW on x8.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Mg",
+     "term": "LOW"
+    },
+    {
+     "feature": "Ba",
+     "term": "LOW"
+    }
+   ],
+   "class": "5",
+   "cf": 0.22358781550860826,
+   "meta": {
+    "why": "Missed class_4 points have x3 near zero and x8 at zero, which separates them from class_2 points that have higher x3.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Mg is LOW AND Ba is MEDIUM THEN 7 (CF 1.00)   [Mg LOW = fully up to 0.451, gone by 0.777; Ba MEDIUM = from 0.0318 to 1.71, peak at 0.532]",
+  "IF Ba is HIGH THEN 7 (CF 0.61)   [Ba HIGH = starts at 0.532, fully from 1.71]",
+  "IF Mg is LOW AND Ba is LOW THEN 5 (CF 0.22)   [Mg LOW = fully up to 0.451, gone by 0.777; Ba LOW = fully up to 0.0318, gone by 0.532]",
+  "ELSE 2"
+ ],
+ "partitions": {
+  "Mg": {
+   "scaled": [
+    0.1136,
+    0.1958,
+    0.9862
+   ],
+   "original": [
+    0.4510230911311285,
+    0.7772615719732886,
+    3.914512195331103
+   ],
+   "terms": {
+    "LOW": "fully up to 0.451, gone by 0.777",
+    "MEDIUM": "from 0.451 to 3.91, peak at 0.777",
+    "HIGH": "starts at 0.777, fully from 3.91"
+   }
+  },
+  "Ba": {
+   "scaled": [
+    0.0145,
+    0.2419,
+    0.7783
+   ],
+   "original": [
+    0.03178951641997719,
+    0.5318396107709584,
+    1.7112165276758287
+   ],
+   "terms": {
+    "LOW": "fully up to 0.0318, gone by 0.532",
+    "MEDIUM": "from 0.0318 to 1.71, peak at 0.532",
+    "HIGH": "starts at 0.532, fully from 1.71"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.16666666666666666,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.3055555555555556,
+   "fit_ba": 0.30392156862745096,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "val_ba": 0.3055555555555556,
+   "fit_ba": 0.30392156862745096,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "val_ba": 0.3055555555555556,
+   "fit_ba": 0.30392156862745096,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.3055555555555556,
+   "fit_ba": 0.30392156862745096,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.35555555555555557,
+   "fit_ba": 0.4144288150042626,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "val_ba": 0.35555555555555557,
+   "fit_ba": 0.4144288150042626,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "val_ba": 0.35555555555555557,
+   "fit_ba": 0.4144288150042626,
+   "n_rules": 3
+  },
+  {
+   "round": 8,
+   "val_ba": 0.35555555555555557,
+   "fit_ba": 0.4144288150042626,
+   "n_rules": 3
+  },
+  {
+   "round": 9,
+   "val_ba": 0.35555555555555557,
+   "fit_ba": 0.4144288150042626,
+   "n_rules": 3
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al is LOW AND Ca is MEDIUM THEN 1",
+     "why": "Missed class_1 points have low x4 and medium-to-high x7 compared with the class_2 points predicted by default.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mg is LOW AND Ba is MEDIUM THEN 7",
+     "why": "Class_6 points cluster at low x3 with nonzero x8, separating them from class_2 points that have high x3.",
+     "outcome": "accepted (+0.111 val BA)",
+     "accepted_rule": "IF Mg is LOW AND Ba is MEDIUM THEN 7"
+    },
+    {
+     "rule": "IF Ba is HIGH THEN 7",
+     "why": "Missed class_6 points have much higher x8 than the correctly predicted class_2 points, which are all LOW on x8.",
+     "outcome": "accepted (+0.028 val BA)",
+     "accepted_rule": "IF Ba is HIGH THEN 7"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 0.3055555555555556,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mg is LOW AND Al is MEDIUM THEN 5",
+     "why": "Class_4 points mostly have very low x3 and medium x4, which separates them from the class_2 majority that has high x3.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K is LOW AND Ca is MEDIUM THEN 3",
+     "why": "Most class_3 misses have low x6 and medium x7, unlike the class_2 points that were correctly predicted.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF RI is MEDIUM AND Al is LOW THEN 1",
+     "why": "Missed class_1 points lean toward low x4 and medium x1, a pattern not shared by most correctly predicted class_2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.3055555555555556,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mg is LOW AND Ca is MEDIUM THEN 5",
+     "why": "Class_4 misses are mostly x3 LOW with x7 MEDIUM, a combination class_2 rarely shows at x3 LOW.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Al is MEDIUM AND K is LOW THEN 1",
+     "why": "Class_1 misses have x6 LOW (86%) and mostly MEDIUM x4, which separates them from the correctly predicted class_2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K is LOW AND Si is MEDIUM THEN 3",
+     "why": "Class_3 misses share LOW x6 with class_2 but differ on x5, so this pair targets their distinct region.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.3055555555555556,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al is LOW THEN 1",
+     "why": "Missed class_1 points are LOW on x4 (48%) more often than correctly predicted class_2 points (31%).",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K is LOW AND Al is LOW THEN 3",
+     "why": "Missed class_3 points are mostly LOW on x6 and tend to be LOW on x4, a combination not yet tested.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mg is LOW AND RI is MEDIUM THEN 5",
+     "why": "Class_4 points are almost always LOW on x3 (85%), and MEDIUM on x1 is common among them.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.3055555555555556,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF K is LOW AND Ca is LOW THEN 1",
+     "why": "Missed class_1 points cluster at low x6 and low-to-medium x7, which class_2 points at the same x6 do not match as closely.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K is LOW AND Na is MEDIUM THEN 3",
+     "why": "Missed class_3 points have very low x6 and mid-range x2, a combination not seen among the correctly predicted class_2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mg is LOW AND Ba is LOW THEN 5",
+     "why": "Missed class_4 points have x3 near zero and x8 at zero, which separates them from class_2 points that have higher x3.",
+     "outcome": "accepted (+0.050 val BA)",
+     "accepted_rule": "IF Mg is LOW AND Ba is LOW THEN 5"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.35555555555555557,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Ca is MEDIUM AND K is LOW THEN 1",
+     "why": "Missed class_1 points have higher x7 and low x6, and this pairing has not been tried before.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K is LOW AND Ca is MEDIUM THEN 3",
+     "why": "Missed class_3 points share low x6 with medium x7 and sit in the same region as the class_2 errors, so this pairing may separate them.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Si is LOW AND Mg is HIGH THEN 6",
+     "why": "Class_5 has no recall, so this is an untested guess at a joint low x5 and high x3 signature for a small class.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.35555555555555557,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al is LOW AND Ca is MEDIUM THEN 1",
+     "why": "Missed class_1 points have lower x4 and higher x7 than the class_2 points they were confused with.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Al is LOW AND Si is HIGH THEN 3",
+     "why": "Class_3 points that were misfired on sit at low x4, and this pairs it with x5 rather than the failed x6-based attempts.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Al is HIGH AND K is MEDIUM THEN 5",
+     "why": "Correct class_4 points have high x4 and higher x6 than the class_2 points wrongly sent to class_4.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 1,
+   "first_answer_problem": "invalid JSON (Extra data at position 515)",
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.35555555555555557,
+   "n_rules": 3
+  },
+  {
+   "round": 8,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al is LOW AND K is LOW THEN 1",
+     "why": "Missed class_1 points have lower x4 and mostly LOW x6, a combination not yet tried as a class_1 rule.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF K is LOW AND Si is MEDIUM THEN 3",
+     "why": "Missed class_3 points show LOW x6 with MEDIUM x5 (around 72.6), which separates them from class_2.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Ba is MEDIUM AND Fe is HIGH THEN 6",
+     "why": "Class_5 has zero recall, so this tries a combination of high x9 with MEDIUM x8 that has not been tested; it is a speculative guess.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.35555555555555557,
+   "n_rules": 3
+  },
+  {
+   "round": 9,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al is LOW AND RI is MEDIUM THEN 1",
+     "why": "Missed class_1 points have low x4 and mostly medium x1, which the current rules send to class_2.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF K is LOW AND Al is LOW THEN 3",
+     "why": "Missed class_3 points show low x6 and often low x4, a pattern the class_2 default absorbs.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF K is LOW AND Si is LOW THEN 3",
+     "why": "Missed class_3 points have low x6 and lower x5 than correct class_2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.35555555555555557,
+   "n_rules": 3
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 64,
+ "runtime_s": 51.9418408870697,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm_anon",
+ "llm_usage": {
+  "calls": 10,
+  "cached": 0,
+  "prompt_tokens": 41760,
+  "completion_tokens": 10491,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

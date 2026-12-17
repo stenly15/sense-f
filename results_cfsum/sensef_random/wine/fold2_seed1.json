@@ -1,0 +1,334 @@
+{
+ "dataset": "wine",
+ "fold": 2,
+ "seed": 1,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "random",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "random",
+ "classes": [
+  "1",
+  "2",
+  "3"
+ ],
+ "default_class": "2",
+ "n_train": 142,
+ "n_test": 36,
+ "test": {
+  "accuracy": 0.8611111111111112,
+  "balanced_accuracy": 0.8611111111111112,
+  "macro_f1": 0.8617756512493354
+ },
+ "train": {
+  "accuracy": 0.8169014084507042,
+  "balanced_accuracy": 0.8117456762473559,
+  "macro_f1": 0.8166888229880357
+ },
+ "val_ba_final_loop": 0.6722222222222222,
+ "else_rate_test": 0.5277777777777778,
+ "n_rules": 2,
+ "n_conditions": 2,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 2,
+  "conditions": [
+   {
+    "feature": "Hue/Alcohol",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.663,
+    "membership_others": 0.096
+   },
+   {
+    "feature": "Proline",
+    "word": "MEDIUM",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.712,
+    "membership_others": 0.404
+   }
+  ],
+  "partition_shift_mean": 0.15391879147960083,
+  "partition_shift_max": 0.15434553014608782,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Hue/Alcohol",
+     "term": "LOW"
+    }
+   ],
+   "class": "3",
+   "cf": 0.6477862827029014,
+   "meta": {
+    "proposer": "random"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Proline",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "1",
+   "cf": 0.8965017795063818,
+   "meta": {
+    "proposer": "random"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Hue/Alcohol is LOW THEN 3 (CF 0.65)   [Hue/Alcohol LOW = fully up to 0.0623, gone by 0.0658]",
+  "IF Proline is MEDIUM THEN 1 (CF 0.90)   [Proline MEDIUM = from 833.1 to 1680, peak at 1082]",
+  "ELSE 2"
+ ],
+ "partitions": {
+  "Hue/Alcohol": {
+   "scaled": [
+    0.2964,
+    0.3464,
+    0.987
+   ],
+   "original": [
+    0.06227124475053013,
+    0.06576399540248178,
+    0.11050900090864255
+   ],
+   "terms": {
+    "LOW": "fully up to 0.0623, gone by 0.0658",
+    "MEDIUM": "from 0.0623 to 0.111, peak at 0.0658",
+    "HIGH": "starts at 0.0658, fully from 0.111"
+   }
+  },
+  "Proline": {
+   "scaled": [
+    0.3907,
+    0.5698,
+    1.0
+   ],
+   "original": [
+    833.0516392387749,
+    1081.9736756800348,
+    1679.963454688125
+   ],
+   "terms": {
+    "LOW": "fully up to 833.1, gone by 1082",
+    "MEDIUM": "from 833.1 to 1680, peak at 1082",
+    "HIGH": "starts at 1082, fully from 1680"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.6722222222222222,
+   "fit_ba": 0.8493355481727575,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "val_ba": 0.6722222222222222,
+   "fit_ba": 0.8493355481727575,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "val_ba": 0.6722222222222222,
+   "fit_ba": 0.8493355481727575,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.6722222222222222,
+   "fit_ba": 0.8493355481727575,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.6722222222222222,
+   "fit_ba": 0.8493355481727575,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Hue/Alcohol is LOW THEN 3",
+     "why": "",
+     "outcome": "accepted (+0.200 val BA)",
+     "accepted_rule": "IF Hue/Alcohol is LOW THEN 3"
+    },
+    {
+     "rule": "IF ColorIntensity is HIGH AND Hue/Alcohol is MEDIUM THEN 3",
+     "why": "",
+     "outcome": "accepted (+0.033 val BA) [pruned]",
+     "accepted_rule": "IF ColorIntensity is HIGH THEN 3"
+    },
+    {
+     "rule": "IF Proline is MEDIUM AND Proanthocyanins is LOW THEN 1",
+     "why": "",
+     "outcome": "accepted (+0.106 val BA) [pruned]",
+     "accepted_rule": "IF Proline is MEDIUM THEN 1"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 3,
+   "removed": [
+    "IF ColorIntensity is HIGH THEN 3"
+   ],
+   "val_ba": 0.6722222222222222,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Ash is LOW AND Proanthocyanins is MEDIUM THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF flavanoids is HIGH THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Alcohol is MEDIUM AND Hue is HIGH THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6722222222222222,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Alcohol-OD280/OD315 is LOW THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ash is MEDIUM THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF MalicAcid is LOW AND Magnesium is HIGH THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6722222222222222,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline is LOW THEN 2",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF MalicAcid is LOW THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Hue is HIGH AND Proanthocyanins/ColorIntensity is LOW THEN 1",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6722222222222222,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Magnesium-flavanoids is HIGH THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF OD280/OD315-Magnesium is MEDIUM THEN 1",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF NonflavanoidsPhenols is LOW AND flavanoids is MEDIUM THEN 3",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.6722222222222222,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 32,
+ "runtime_s": 2.305136203765869,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_random",
+ "llm_usage": null,
+ "llm_model": null,
+ "llm_settings": null,
+ "brief_unmatched": []
+}

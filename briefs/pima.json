@@ -1,0 +1,18 @@
+{
+  "name": "pima",
+  "task": "Predict whether a woman of Pima Indian heritage, aged 21 or older, developed diabetes (WHO criteria) within five years of the examination.",
+  "features": {
+    "Preg": "number of times pregnant",
+    "Plas": "plasma glucose concentration 2 hours into an oral glucose tolerance test (mg/dL); 0 means missing",
+    "Pres": "diastolic blood pressure (mm Hg); 0 means missing",
+    "Skin": "triceps skin fold thickness (mm); 0 means missing",
+    "Insu": "2-hour serum insulin (mu U/ml); 0 means missing",
+    "Mass": "body mass index (kg/m^2); 0 means missing",
+    "Pedi": "diabetes pedigree function (score for family history of diabetes)",
+    "Age": "age (years)"
+  },
+  "classes": {
+    "tested_negative": "no diabetes",
+    "tested_positive": "diabetes"
+  }
+}

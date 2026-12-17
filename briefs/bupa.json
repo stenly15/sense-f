@@ -1,0 +1,16 @@
+{
+  "name": "bupa",
+  "task": "Predict the 'selector' field of the BUPA liver data from blood tests and alcohol consumption. This field is often described as a liver-disorder label, but it was originally a train/test selector, so the classes may have no clinical meaning.",
+  "features": {
+    "Mcv": "mean corpuscular volume",
+    "Alkphos": "alkaline phosphatase",
+    "Sgpt": "alanine aminotransferase (SGPT)",
+    "Sgot": "aspartate aminotransferase (SGOT)",
+    "Gammagt": "gamma-glutamyl transpeptidase",
+    "Drinks": "half-pint equivalents of alcoholic beverages drunk per day"
+  },
+  "classes": {
+    "1": "selector value 1",
+    "2": "selector value 2"
+  }
+}

@@ -1,0 +1,645 @@
+{
+ "dataset": "glass",
+ "fold": 3,
+ "seed": 2,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6",
+  "7"
+ ],
+ "default_class": "2",
+ "n_train": 171,
+ "n_test": 43,
+ "test": {
+  "accuracy": 0.46511627906976744,
+  "balanced_accuracy": 0.45,
+  "macro_f1": 0.3510616367759225
+ },
+ "train": {
+  "accuracy": 0.5029239766081871,
+  "balanced_accuracy": 0.4449340158534742,
+  "macro_f1": 0.37878787878787884
+ },
+ "val_ba_final_loop": 0.43333333333333335,
+ "else_rate_test": 0.7674418604651163,
+ "n_rules": 4,
+ "n_conditions": 5,
+ "avg_conditions": 1.25,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 5,
+  "conditions": [
+   {
+    "feature": "Ba",
+    "word": "MEDIUM",
+    "class": 5,
+    "agrees": true,
+    "membership_class": 0.643,
+    "membership_others": 0.015
+   },
+   {
+    "feature": "Al/Na",
+    "word": "HIGH",
+    "class": 3,
+    "agrees": true,
+    "membership_class": 0.319,
+    "membership_others": 0.031
+   },
+   {
+    "feature": "Ca-Na",
+    "word": "HIGH",
+    "class": 3,
+    "agrees": true,
+    "membership_class": 0.138,
+    "membership_others": 0.031
+   },
+   {
+    "feature": "Ca-Na",
+    "word": "HIGH",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.474,
+    "membership_others": 0.0
+   },
+   {
+    "feature": "Al",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.569,
+    "membership_others": 0.228
+   }
+  ],
+  "partition_shift_mean": 0.14933991965192908,
+  "partition_shift_max": 0.192238303390566,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Ba",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "7",
+   "cf": 0.7823083458782856,
+   "meta": {
+    "why": "Headlamp glass often contains barium, and the missed class 7 points have clearly higher Ba than the default class 2 points, which are almost all LOW.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Al/Na",
+     "term": "HIGH"
+    }
+   ],
+   "class": "5",
+   "cf": 0.5782961454661993,
+   "meta": {
+    "why": "The Al/Na composite is higher in the missed class 5 points (median 0.138 vs 0.0997), separating them from class 2.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Ca-Na",
+     "term": "HIGH"
+    }
+   ],
+   "class": "5",
+   "cf": 0.6497573109553557,
+   "meta": {
+    "why": "The Ca-Na composite is higher in the class-5 points that were predicted as 2, so high values should flag containers.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Ca-Na",
+     "term": "HIGH"
+    },
+    {
+     "feature": "Al",
+     "term": "LOW"
+    }
+   ],
+   "class": "2",
+   "cf": 0.8791659180716812,
+   "meta": {
+    "why": "Most false-alarm 5 predictions from Ca-Na have LOW Al, while true class-5 points rarely do, so this carves them out.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Ba is MEDIUM THEN 7 (CF 0.78)   [Ba MEDIUM = from 0.181 to 3.12, peak at 0.796]",
+  "IF Al/Na is HIGH THEN 5 (CF 0.58)   [Al/Na HIGH = starts at 0.162, fully from 0.233]",
+  "IF Ca-Na is HIGH THEN 5 (CF 0.65)   [Ca-Na HIGH = starts at -3.13, fully from -2.53]",
+  "IF Ca-Na is HIGH AND Al is LOW THEN 2 (CF 0.88)   [Ca-Na HIGH = starts at -3.13, fully from -2.53; Al LOW = fully up to 0.932, gone by 1.16]",
+  "ELSE 2"
+ ],
+ "partitions": {
+  "Ba": {
+   "scaled": [
+    0.0576,
+    0.2526,
+    0.9905
+   ],
+   "original": [
+    0.18143065584383314,
+    0.7958473022071915,
+    3.1200812168752625
+   ],
+   "terms": {
+    "LOW": "fully up to 0.181, gone by 0.796",
+    "MEDIUM": "from 0.181 to 3.12, peak at 0.796",
+    "HIGH": "starts at 0.796, fully from 3.12"
+   }
+  },
+  "Al/Na": {
+   "scaled": [
+    0.21,
+    0.6416,
+    1.0
+   ],
+   "original": [
+    0.07729765037494385,
+    0.16217746007055187,
+    0.23263955694676305
+   ],
+   "terms": {
+    "LOW": "fully up to 0.0773, gone by 0.162",
+    "MEDIUM": "from 0.0773 to 0.233, peak at 0.162",
+    "HIGH": "starts at 0.162, fully from 0.233"
+   }
+  },
+  "Ca-Na": {
+   "scaled": [
+    0.0005,
+    0.4369,
+    0.4869
+   ],
+   "original": [
+    -8.336144319450948,
+    -3.131001359792293,
+    -2.5346100597922936
+   ],
+   "terms": {
+    "LOW": "fully up to -8.34, gone by -3.13",
+    "MEDIUM": "from -8.34 to -2.53, peak at -3.13",
+    "HIGH": "starts at -3.13, fully from -2.53"
+   }
+  },
+  "Al": {
+   "scaled": [
+    0.1871,
+    0.2599,
+    0.8779
+   ],
+   "original": [
+    0.9322956391483019,
+    1.1621976768844036,
+    3.114405635761863
+   ],
+   "terms": {
+    "LOW": "fully up to 0.932, gone by 1.16",
+    "MEDIUM": "from 0.932 to 3.11, peak at 1.16",
+    "HIGH": "starts at 1.16, fully from 3.11"
+   }
+  }
+ },
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.16666666666666666,
+   "fit_ba": 0.16666666666666666,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.2904944586530264,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.2904944586530264,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.2904944586530264,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "val_ba": 0.38888888888888884,
+   "fit_ba": 0.33216112531969305,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.4222222222222222,
+   "fit_ba": 0.4390451832907076,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "val_ba": 0.4222222222222222,
+   "fit_ba": 0.4390451832907076,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "val_ba": 0.43333333333333335,
+   "fit_ba": 0.45353793691389593,
+   "n_rules": 4
+  },
+  {
+   "round": 8,
+   "val_ba": 0.43333333333333335,
+   "fit_ba": 0.45353793691389593,
+   "n_rules": 4
+  },
+  {
+   "round": 9,
+   "val_ba": 0.43333333333333335,
+   "fit_ba": 0.45353793691389593,
+   "n_rules": 4
+  },
+  {
+   "round": 10,
+   "val_ba": 0.43333333333333335,
+   "fit_ba": 0.45353793691389593,
+   "n_rules": 4
+  },
+  {
+   "round": 11,
+   "val_ba": 0.43333333333333335,
+   "fit_ba": 0.45353793691389593,
+   "n_rules": 4
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Na is HIGH AND Mg is LOW THEN 7",
+     "why": "Headlamp fragments tend to have high sodium and low magnesium, a combination that separates class 7 from the default class 2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ba is MEDIUM THEN 7",
+     "why": "Headlamp glass often contains barium, and the missed class 7 points have clearly higher Ba than the default class 2 points, which are almost all LOW.",
+     "outcome": "accepted (+0.167 val BA)",
+     "accepted_rule": "IF Ba is MEDIUM THEN 7"
+    },
+    {
+     "rule": "IF Al is HIGH THEN 7",
+     "why": "Class 7 points have higher aluminium than the default group, with 14% of missed headlamp points reaching HIGH, which the default class 2 points never do.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0) (once this round's accepted rule was added)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.3333333333333333,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mg is HIGH AND Al is LOW THEN 1",
+     "why": "Class 1 misses have high Mg and low Al, which separates them from the class 2 points they were confused with.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mg is LOW AND Al is MEDIUM THEN 5",
+     "why": "Most class 5 points have very low Mg, which class 2 points rarely do, and their Al is usually medium.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Na is MEDIUM AND Al is HIGH THEN 3",
+     "why": "Class 3 misses sit at medium Na and are rarely high in Al, while class 2 is almost never high in Al, so the pair may pick out vehicle windows.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.3333333333333333,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al is LOW AND Ca is MEDIUM THEN 1",
+     "why": "Missed class-1 points have lower Al and somewhat higher Ca than correctly predicted class-2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Na is MEDIUM AND Ba is LOW THEN 3",
+     "why": "Missed class-3 points tend to have mid-range Na, and the Ba condition may separate them from the class-2 window glass they are confused with.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mg is LOW AND Ca is MEDIUM THEN 5",
+     "why": "Missed class-5 points have very low Mg, and most of them have mid-range Ca, which class-2 points rarely share.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.3333333333333333,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Mg is LOW THEN 5",
+     "why": "Class 5 points are mostly LOW in Mg (66%), while only 9% of correctly predicted class 2 points are LOW.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mg/K is HIGH THEN 1",
+     "why": "The Mg/K composite is higher in the missed class 1 points (median 6.31 vs 5.85), which separates them from class 2.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Al/Na is HIGH THEN 5",
+     "why": "The Al/Na composite is higher in the missed class 5 points (median 0.138 vs 0.0997), separating them from class 2.",
+     "outcome": "accepted (+0.056 val BA)",
+     "accepted_rule": "IF Al/Na is HIGH THEN 5"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.38888888888888884,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al/Mg is LOW THEN 1",
+     "why": "The Al/Mg composite separates the missed class-1 points from class 2 better than either part, with lower values in class 1.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mg is LOW AND Si is HIGH THEN 5",
+     "why": "Most missed class-5 points have very low Mg and high Si, a combination less typical of non-float building glass.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ca-Na is HIGH THEN 5",
+     "why": "The Ca-Na composite is higher in the class-5 points that were predicted as 2, so high values should flag containers.",
+     "outcome": "accepted (+0.033 val BA)",
+     "accepted_rule": "IF Ca-Na is HIGH THEN 5"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.4222222222222222,
+   "n_rules": 3
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al is LOW AND RI is MEDIUM THEN 1",
+     "why": "Class 1 misses sit at low Al with mid-range RI, a region where class 2 is less concentrated.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ca is MEDIUM AND K is LOW THEN 3",
+     "why": "Missed class 3 points have mid-range Ca and very low K, which separates them from the default class 2 region.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF RI is HIGH AND Al is LOW THEN 2",
+     "why": "Class 2 points that R3 wrongly sends to 5 have high RI and low Al, so this rule takes them back from 5.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.4222222222222222,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al is LOW AND Ca is MEDIUM THEN 1",
+     "why": "Missed class-1 points have lower Al and higher Ca than correctly predicted class-2 points.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Ca is MEDIUM AND Na is MEDIUM THEN 3",
+     "why": "Missed class-3 points cluster at MEDIUM Ca and MEDIUM Na, with higher Ca and Na than the correct class-2 points.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ca-Na is HIGH AND Al is LOW THEN 2",
+     "why": "Most false-alarm 5 predictions from Ca-Na have LOW Al, while true class-5 points rarely do, so this carves them out.",
+     "outcome": "accepted (+0.011 val BA)",
+     "accepted_rule": "IF Ca-Na is HIGH AND Al is LOW THEN 2"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.43333333333333335,
+   "n_rules": 4
+  },
+  {
+   "round": 8,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Na is HIGH AND Fe is LOW THEN 6",
+     "why": "Missed tableware points have high Na and no iron, while most class 2 points with low Fe have lower Na.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Al/Mg is LOW AND Mg is HIGH THEN 1",
+     "why": "Missed float-window points have lower Al/Mg than correctly predicted class 2 points, so a low Al/Mg with high Mg may separate class 1 from class 2.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Si is LOW THEN 3",
+     "why": "Missed vehicle-window points have lower Si than the correctly predicted class 2 points, which may mark the float vehicle class.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.43333333333333335,
+   "n_rules": 4
+  },
+  {
+   "round": 9,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al/Mg is LOW THEN 1",
+     "why": "Class 1 misses have lower Al/Mg than the correctly predicted class 2 points, and this composite separates them better than either part.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Mg is LOW AND Na is HIGH THEN 6",
+     "why": "Tableware misses have low Mg and high Na, which the current rules send to class 2 because they lack a Fe or K condition that fits.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Si/Fe is HIGH THEN 6",
+     "why": "The Si/Fe composite is higher in the class 6 misses than in correctly predicted class 2 points, so a high value may flag tableware.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.43333333333333335,
+   "n_rules": 4
+  },
+  {
+   "round": 10,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Na is HIGH AND K is LOW THEN 6",
+     "why": "Tableware errors have high Na and near-zero K, which the earlier Na-HIGH rules with Mg or Fe did not capture.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Al is LOW AND Mg is HIGH THEN 1",
+     "why": "Missed class-1 points tend to have low Al and high Mg, separating them from class 2 more cleanly than Al/Mg alone.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Si is MEDIUM AND K is LOW THEN 3",
+     "why": "Missed class-3 points cluster at medium Si and low K, a combination that is more specific than either condition alone.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.43333333333333335,
+   "n_rules": 4
+  },
+  {
+   "round": 11,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Al is LOW AND RI is LOW THEN 1",
+     "why": "Missed class-1 points have lower Al and more LOW RI values than correctly predicted class-2 points, so this targets the float-window signature.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Mg is LOW AND Na is MEDIUM THEN 6",
+     "why": "Tableware points that were missed have much lower Mg than correct class-2 points, and their Na sits in the MEDIUM range.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Ca-Na is MEDIUM AND Fe is LOW THEN 3",
+     "why": "Vehicle float windows that were missed show higher Ca relative to Na and very low Fe, which separates them from typical class-2 glass.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.43333333333333335,
+   "n_rules": 4
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 74,
+ "runtime_s": 69.69705557823181,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "sensef_llm",
+ "llm_usage": {
+  "calls": 11,
+  "cached": 0,
+  "prompt_tokens": 46601,
+  "completion_tokens": 13159,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

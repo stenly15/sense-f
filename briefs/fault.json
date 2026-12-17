@@ -1,0 +1,20 @@
+{
+  "name": "fault",
+  "task": "Detect machine faults from sensor readings.",
+  "features": {
+    "temperature": "bearing temperature (deg C)",
+    "vibration": "vibration velocity (mm/s)",
+    "pressure": "lubricant pressure (bar)",
+    "load": "machine load (% of rated load)",
+    "humidity": "ambient relative humidity (%)"
+  },
+  "classes": {
+    "normal": "machine is healthy",
+    "fault": "machine has a fault"
+  },
+  "true_rules": [
+    "IF temperature is HIGH (starts at 80, fully from 95 deg C) AND vibration is HIGH (starts at 5, fully from 8 mm/s) THEN fault",
+    "IF pressure is LOW (fully up to 2.5, gone by 4 bar) AND load is HIGH (starts at 70, fully from 85 %) THEN fault",
+    "humidity is irrelevant; 3% of labels are flipped"
+  ]
+}

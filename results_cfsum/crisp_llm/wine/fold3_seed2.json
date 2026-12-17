@@ -1,0 +1,312 @@
+{
+ "dataset": "wine",
+ "fold": 3,
+ "seed": 2,
+ "config": {
+  "mode": "crisp",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10
+ },
+ "proposer": "llm",
+ "classes": [
+  "1",
+  "2",
+  "3"
+ ],
+ "default_class": "2",
+ "n_train": 142,
+ "n_test": 36,
+ "test": {
+  "accuracy": 0.9166666666666666,
+  "balanced_accuracy": 0.9,
+  "macro_f1": 0.9089184060721062
+ },
+ "train": {
+  "accuracy": 0.9577464788732394,
+  "balanced_accuracy": 0.9548961055120069,
+  "macro_f1": 0.9556072275124464
+ },
+ "val_ba_final_loop": 1.0,
+ "else_rate_test": 0.1111111111111111,
+ "n_rules": 3,
+ "n_conditions": 3,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 3,
+  "conditions": [
+   {
+    "feature": "Proline",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.263,
+    "membership_others": 0.0
+   },
+   {
+    "feature": "Hue",
+    "word": "LOW",
+    "class": 2,
+    "agrees": true,
+    "membership_class": 0.684,
+    "membership_others": 0.125
+   },
+   {
+    "feature": "ColorIntensity",
+    "word": "LOW",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.678,
+    "membership_others": 0.232
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Proline",
+     "op": ">",
+     "thr_scaled": 0.3169357700661282,
+     "thr_original": 722.3439496327118
+    }
+   ],
+   "class": "1",
+   "cf": 0.5874072952928712,
+   "meta": {
+    "why": "Cultivar 1 wines have much higher proline than the default class 2 wines, and most missed class 1 points sit above this level.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Hue",
+     "op": "<",
+     "thr_scaled": 0.2947922760223741,
+     "thr_original": 0.8425944995075201
+    }
+   ],
+   "class": "3",
+   "cf": 0.729455055195374,
+   "meta": {
+    "why": "Class 3 wines have markedly lower hue than class 2, and most missed class 3 points fall in the low hue range.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "ColorIntensity",
+     "op": "<",
+     "thr_scaled": 0.18341980831376684,
+     "thr_original": 3.4296801534373476
+    }
+   ],
+   "class": "2",
+   "cf": 1.0,
+   "meta": {
+    "why": "Class 2 wines have low colour intensity (median about 3), while the missed class-2 points that were sent to classes 3 and 1 sit around 3.3 to 3.6.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Proline > 722.3 THEN 1 (CF 0.59)",
+  "IF Hue < 0.843 THEN 3 (CF 0.73)",
+  "IF ColorIntensity < 3.43 THEN 2 (CF 1.00)",
+  "ELSE 2"
+ ],
+ "partitions": {},
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.3333333333333333,
+   "fit_ba": 0.3333333333333333,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9285714285714285,
+   "fit_ba": 0.8927464008859358,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9761904761904763,
+   "fit_ba": 0.908250276854928,
+   "n_rules": 3
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9761904761904763,
+   "fit_ba": 0.908250276854928,
+   "n_rules": 3
+  },
+  {
+   "round": 4,
+   "val_ba": 1.0,
+   "fit_ba": 0.9392580287929125,
+   "n_rules": 3
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Proline > 900 THEN 1",
+     "why": "Cultivar 1 wines have much higher proline than the default class 2 wines, and most missed class 1 points sit above this level.",
+     "outcome": "accepted (+0.310 val BA)",
+     "accepted_rule": "IF Proline > 900 THEN 1"
+    },
+    {
+     "rule": "IF Hue < 0.8 THEN 3",
+     "why": "Class 3 wines have markedly lower hue than class 2, and most missed class 3 points fall in the low hue range.",
+     "outcome": "accepted (+0.286 val BA)",
+     "accepted_rule": "IF Hue < 0.8 THEN 3"
+    },
+    {
+     "rule": "IF flavanoids < 1.2 THEN 3",
+     "why": "Most class 3 wines have very low flavanoids, which separates them from the default class 2 wines.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [],
+   "val_ba": 0.9285714285714285,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF ColorIntensity/Proanthocyanins < 3.5 THEN 2",
+     "why": "Class 2 points predicted as 3 have a much lower colour-to-proanthocyanin ratio than true class 3 points.",
+     "outcome": "accepted (+0.048 val BA)",
+     "accepted_rule": "IF ColorIntensity/Proanthocyanins < 3.5 THEN 2"
+    },
+    {
+     "rule": "IF Alcohol < 12.8 THEN 2",
+     "why": "Class 2 points wrongly predicted as 1 have lower alcohol, and class 1 almost never falls below about 12.8%.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF MalicAcid/Proanthocyanins > 2.2 THEN 3",
+     "why": "Class 3 points wrongly predicted as 2 have a high malic acid to proanthocyanin ratio, which class 2 rarely shows.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9761904761904763,
+   "n_rules": 3
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF OD280/OD315 > 2.4 THEN 2",
+     "why": "Class 2 misses predicted as 3 have high OD280/OD315, while correctly predicted class 3 points are mostly low on this feature.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF AlcalinityOfAsh > 24 THEN 2",
+     "why": "Class 2 misses predicted as 1 have high alcalinity of ash, which is rare among correctly predicted class 1 wines.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF MalicAcid > 2.8 AND flavanoids < 1.5 THEN 3",
+     "why": "Class 3 misses predicted as 2 combine high malic acid with low flavanoids, a pattern rarely seen in class 2.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9761904761904763,
+   "n_rules": 3
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF flavanoids < 1 AND MalicAcid > 2.5 THEN 3",
+     "why": "Class 3 wines combine very low flavanoids with high malic acid, which the missed class-3 points show while class 2 rarely has both.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF ColorIntensity < 3.8 THEN 2",
+     "why": "Class 2 wines have low colour intensity (median about 3), while the missed class-2 points that were sent to classes 3 and 1 sit around 3.3 to 3.6.",
+     "outcome": "accepted (+0.024 val BA)",
+     "accepted_rule": "IF ColorIntensity < 3.8 THEN 2"
+    },
+    {
+     "rule": "IF AlcalinityOfAsh/NonflavanoidsPhenols > 120 THEN 2",
+     "why": "The missed class-2 points that were predicted as class 1 have high ash alcalinity and low nonflavanoid phenols, which this composite captures.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF ColorIntensity/Proanthocyanins < 1.33 THEN 2"
+   ],
+   "val_ba": 1.0,
+   "n_rules": 3
+  }
+ ],
+ "stop_reason": "validation balanced accuracy is 1.0, so no new rule can pass the gate",
+ "fits": 19,
+ "runtime_s": 23.40948987007141,
+ "data_notes": [
+  "KEEL 5-fold partition"
+ ],
+ "variant": "crisp_llm",
+ "llm_usage": {
+  "calls": 4,
+  "cached": 0,
+  "prompt_tokens": 13128,
+  "completion_tokens": 4735,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}
